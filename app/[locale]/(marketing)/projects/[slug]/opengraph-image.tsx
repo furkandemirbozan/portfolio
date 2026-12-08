@@ -11,8 +11,10 @@ export const alt = `Project — ${brand.personName}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
+// Emit locale × slug so every card is prerendered at build time. With slug only, the route
+// rendered on request and the font readFile tripped Cache Components' uncached-IO check (500 on cold start).
 export function generateStaticParams() {
-  return getProjectSlugs().map((slug) => ({ slug }));
+  return routing.locales.flatMap((locale) => getProjectSlugs().map((slug) => ({ locale, slug })));
 }
 
 export default async function Image({

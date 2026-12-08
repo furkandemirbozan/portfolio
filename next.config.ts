@@ -6,6 +6,14 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 // Response hardening for every route. The CSP is deliberately minimal (no script-src/style-src):
 // a full script policy would need nonces/hashes for the inline theme/boot scripts and Next's runtime.
+const portalOrigin = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_PORTAL_URL ? new URL(process.env.NEXT_PUBLIC_PORTAL_URL).origin : "";
+  } catch {
+    return "";
+  }
+})();
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -14,7 +22,8 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
   {
     key: "Content-Security-Policy",
-    value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+    // form-action also allows the private portal origin: the showcase /giris form posts there.
+    value: `frame-ancestors 'none'; base-uri 'self'; form-action 'self'${portalOrigin ? ` ${portalOrigin}` : ""}; object-src 'none'`,
   },
 ];
 

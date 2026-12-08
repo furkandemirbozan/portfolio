@@ -47,4 +47,4 @@
 - Dikkat: Sonradan eklenen sayfalar prerender edilmez, istekte üretilir; silinen ürün sayfası "bulunamadı" içeriğiyle 200 döner (akış başladıktan sonra durum kodu değişmez).
 
 ## Özel portal bağlantısı
-- Başlıktaki küçük kilit simgesi (`AccountSlot`) yalnız `NEXT_PUBLIC_PORTAL_URL` tanımlıyken görünür ve ayrı, private portal uygulamasına gider. Portalın kodu ve kimlik doğrulaması bu public repoda **yoktur**.
+- Başlıktaki küçük kilit simgesi (`AccountSlot`) yalnız `NEXT_PUBLIC_PORTAL_URL` tanımlıyken görünür ve `/giris`'e gider. `/giris` yalnız düz bir HTML formudur; e-posta + şifreyi ayrı, private portalın `/api/login` ucuna POST eder (CSP `form-action` portal kökenine izin verir). Kimlik doğrulaması ve hesap bilgileri bu public repoda **yoktur**; portal yalnız izinli kökenlerden (`PORTAL_ALLOWED_ORIGINS`) gelen formu kabul eder.

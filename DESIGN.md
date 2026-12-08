@@ -45,3 +45,9 @@
 - Kurallar: slug `^[a-z0-9]+(-[a-z0-9]+)*$`, benzersiz, rezerve değil ve düzenlemede değişmez; `parent` var olan, kendisi olmayan, tek seviyeli bir ana ürün olmalı. **Alt ürünü olan ürün silinemez** (409): önce alt ürünler silinir veya taşınır. Alt ürünler `featured` olamaz. Yan menüde öne çıkan ürünler ve alt ürünü olan ürünler listelenir; diğerleri ana sayfa ızgarasındadır.
 - Yerel test: Blob token yokken yazmalar `.data/products.json` (gitignored) dosyasına gider — `next dev` ile ya da `LOCAL_PRODUCTS_FILE=1` ile.
 - Dikkat: Sonradan eklenen sayfalar prerender edilmez, istekte üretilir; silinen ürün sayfası "bulunamadı" içeriğiyle 200 döner (akış başladıktan sonra durum kodu değişmez).
+
+## Özel portal (süper app)
+- Başlıktaki kilit simgesi (`AccountSlot`) `/giris`'e gider; giriş sonrası `/apps` uygulama panelidir. İkisi de `noindex`.
+- Parola yalnız `PORTAL_PASSWORD` ortam değişkenindedir (SHA-256 + `timingSafeEqual`, IP başına 15 dk'da 10 hata → kilit, yanlış parola 500 ms gecikir). Oturum: HMAC imzalı, yalnız bitiş zamanı taşıyan `fd_portal` httpOnly çerezi (30 gün). `PORTAL_PASSWORD` yoksa giriş kapalıdır.
+- Uygulama listesi `lib/portal/apps.ts`; URL'ler `PORTAL_*_URL` ile değiştirilebilir. Durum noktası sunucudan 60 sn önbellekli erişilebilirlik yoklamasıdır (3xx = "giriş ister").
+- Bu geçici bir kapıdır; A3'te onaylanacak erişim katmanı (ör. Cloudflare Access + 2FA/passkey) gelince yerini alır.

@@ -14,7 +14,7 @@ export function BrowserFrame({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[10px] border border-border-strong bg-surface shadow-pop",
+        "overflow-hidden rounded-frame border border-border bg-surface shadow-pop",
         className,
       )}
     >
@@ -31,7 +31,7 @@ export function BrowserFrame({
         ) : null}
         <span aria-hidden className="w-[42px]" />
       </div>
-      <div className="relative">{children}</div>
+      <div className="relative min-h-0 flex-1">{children}</div>
     </div>
   );
 }

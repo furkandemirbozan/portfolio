@@ -1,75 +1,76 @@
 /*
- * Design tokens — single source of truth.
- * Colours / radii / shadows / focus / pressable: tasks/05b-theme-lotlist.md ("Graphite + Lemon").
- * Motion rules, type roles, layout rhythm: tasks/05-design-direction.md §3–§7.
+ * Design tokens — v2 "Katalog" (tasks/09-design-v2.md, DESIGN.md).
+ * Palette: taste-skill "cool-grey-cobalt" (light, default) + a derived dark theme.
+ * Type: Manrope + JetBrains Mono. Radius: "sharp" scale.
  *
- * Raw hex values live ONLY in section 1. Components use the semantic Tailwind tokens
- * from section 2 (bg-bg, bg-surface, text-fg, text-fg-muted, border-border, bg-accent text-accent-fg,
- * text-accent-text …). Hex in components is forbidden.
+ * Raw hex values live ONLY in section 1. Components use the semantic Tailwind tokens from
+ * section 2 (bg-bg, bg-surface, text-fg, text-fg-muted, border-border, bg-accent text-accent-fg,
+ * text-accent-text …). Hex in components is forbidden (content data such as project accents aside).
  *
- * Lemon rule: --accent is a FILL only (primary button, active bar, badge background).
- * Text/links on page backgrounds use --accent-text. Never lemon text on the light theme.
+ * Cobalt rule: --accent is a FILL (primary button, active marks); text/links use --accent-text.
+ * No violet: every accent stays at OKLCH hue 265–268°.
  */
 @import "tailwindcss";
 
-/* Theme is driven by next-themes → <html data-theme="dark|light">. */
+/* Theme is driven by next-themes → <html data-theme="light|dark">. Light is the default. */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @custom-variant light (&:where([data-theme=light], [data-theme=light] *));
 
 /* ── 1) Raw values ─────────────────────────────────────────────────────── */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0c0d0f;
-  --surface: #141518;
-  --elevated: #1b1d21;
-  --overlay: #22252a;
-  --border: #25282d;
-  --border-strong: #353940;
-  --fg: #f2f3f0;
-  --fg-muted: #a4a8ae;
-  --fg-subtle: #70747b;
-  --accent: #c8f04a;
-  --accent-fg: #14180a;
-  --accent-text: #d4f56c;
-  --accent-soft: rgb(200 240 74 / 0.12);
-  --ring: #c8f04a;
-  --pos: #14a88f;
-  --pos-text: #3dd6b0;
-  --neg: #e65a3a;
-  --neg-text: #ff8466;
-  --warn: #f2b33d;
-  --info: #6aa8ff;
-  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.03), 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-pop: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 0 0 1px var(--border);
-  --hero-glow: radial-gradient(120% 140% at 0% 0%, rgb(200 240 74 / 0.1), transparent 55%);
-}
-
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f6f3;
-  --surface: #ffffff;
-  --elevated: #fbfbf9;
-  --overlay: #f0f0ec;
-  --border: #e4e4df;
-  --border-strong: #cfcfc8;
-  --fg: #16171a;
-  --fg-muted: #565a61;
-  --fg-subtle: #80848b;
-  --accent: #c8f04a;
-  --accent-fg: #14180a;
-  --accent-text: #4a6e0a;
-  --accent-soft: rgb(110 158 23 / 0.12);
-  --ring: #4a6e0a;
+  --bg: #eef0f3;
+  --surface: #f7f8fa;
+  --elevated: #ffffff;
+  --overlay: #e2e5ea;
+  --border: #d5d9e0;
+  --border-strong: #7b828e;
+  --fg: #0b0c0e;
+  --fg-muted: #4f5663;
+  --fg-subtle: #7b828e;
+  --accent: #1f2de6;
+  --accent-fg: #ffffff;
+  --accent-text: #1f2de6;
+  --accent-soft: rgb(31 45 230 / 0.08);
+  --ring: #1f2de6;
   --pos: #0b8a5c;
   --pos-text: #0b7d53;
   --neg: #cf4520;
   --neg-text: #bf3d1a;
   --warn: #b97800;
-  --info: #2a6fd0;
-  --shadow-card: 0 1px 2px rgb(20 20 15 / 0.05);
-  --shadow-pop: 0 12px 32px -8px rgb(20 20 15 / 0.18), 0 0 0 1px var(--border);
-  --hero-glow: radial-gradient(120% 140% at 0% 0%, rgb(110 158 23 / 0.1), transparent 55%);
+  --info: #1f2de6;
+  --shadow-card: 0 1px 2px rgb(11 12 14 / 0.05);
+  --shadow-pop: 0 24px 48px -24px rgb(11 12 14 / 0.28), 0 0 0 1px var(--border);
+  /* Hero ground: one still cold light from the top (the page's only "effect"). */
+  --hero-ground: radial-gradient(80% 60% at 70% 0%, rgb(31 45 230 / 0.10), transparent 70%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --surface: #121418;
+  --elevated: #17191d;
+  --overlay: #1e2127;
+  --border: #262a31;
+  --border-strong: #5c6573;
+  --fg: #eef0f3;
+  --fg-muted: #9aa1ad;
+  --fg-subtle: #7b828e;
+  --accent: #3355f5;
+  --accent-fg: #ffffff;
+  --accent-text: #7aa2ff;
+  --accent-soft: rgb(122 162 255 / 0.12);
+  --ring: #7aa2ff;
+  --pos: #14a88f;
+  --pos-text: #3dd6b0;
+  --neg: #e65a3a;
+  --neg-text: #ff8466;
+  --warn: #f2b33d;
+  --info: #7aa2ff;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-pop: 0 24px 48px -24px rgb(0 0 0 / 0.7), 0 0 0 1px var(--border);
+  --hero-ground: radial-gradient(80% 60% at 70% 0%, rgb(51 85 245 / 0.18), transparent 70%);
 }
 
 @media (prefers-contrast: more) {
@@ -113,81 +114,69 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-hover: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-  --radius-chip: 8px;
-  --radius-control: 10px;
-  --radius-card: 14px;
+  /* "sharp" radius scale (developer tool) */
+  --radius-chip: 4px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-frame: 12px;
 
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
 
-  --container-content: 1320px; /* main column (lotlist shell) */
-  --container-text: 42rem; /* text column */
-  --container-read: 40rem; /* detail reading column */
+  --container-content: 1280px; /* .wrap */
+  --container-text: 42rem;
+  --container-read: 44rem;
 }
 
 /* ── 3) Type scale ────────────────────────────────────────────────────── */
-/* Hero name: Geist semibold, tight tracking (05b §2). */
 @utility text-display {
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: clamp(2.75rem, 1.4rem + 5.6vw, 5.75rem);
-  line-height: 0.98;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 1.2rem + 4.2vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+@utility text-h2 {
+  font-weight: 500;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+  line-height: 1.05;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-/* lotlist PageHeader pattern: eyebrow / h1 / description */
-@utility text-eyebrow {
-  font-size: 11px;
+@utility text-h3 {
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-@utility text-page-title {
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  @media (width >= 40rem) {
-    font-size: 28px;
-  }
-}
-@utility text-page-desc {
-  font-size: 13.5px;
-  line-height: 1.55;
-  text-wrap: pretty;
-  @media (width >= 40rem) {
-    font-size: 14px;
-  }
-}
-@utility text-h3 {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 @utility text-lead {
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
   text-wrap: pretty;
 }
-/* Geist Mono "credits" lines (05 §3) */
 @utility text-meta {
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 @utility text-micro {
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.3;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
+}
+@utility text-index {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 @utility num {
   font-variant-numeric: tabular-nums;
@@ -198,18 +187,13 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
-    scroll-padding-top: 4.5rem; /* sticky h-14 header + breathing room */
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+    /* the fixed 64px nav covers the top of a section's 120px padding: anchors land on the section */
+    scroll-padding-top: 0;
   }
   body {
     background-color: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -217,7 +201,7 @@
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
   ::selection {
     background-color: var(--accent-soft);
@@ -228,124 +212,292 @@
   }
 }
 
-/* ── 5) Components (CSS-only primitives) ──────────────────────────────── */
-/*
- * Project tone dot / bullet: fill = the project's accent (style={{"--tone": accent}}).
- * Light theme darkens it (60% tone + black) so pale tones (lotlist lemon 1.2:1) stay visible
- * on white (T33, ux m14). Hex stays in content/, never here.
- */
-@utility tone-dot {
-  background-color: var(--tone);
-  &:where([data-theme="light"] *) {
-    background-color: color-mix(in oklab, var(--tone) 60%, black);
+/* ── 5) Layout: one wrap, sections of one or two screens ──────────────── */
+@layer components {
+  /* One content edge for nav, every section and the footer (24 / 48 / 80px gutters). */
+  .wrap {
+    --gut: 24px;
+    width: min(100% - 2 * var(--gut), var(--container-content));
+    margin-inline: auto;
+    position: relative;
+    z-index: 1;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      --gut: 48px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .wrap {
+      --gut: 80px;
+    }
+  }
+
+  /* A home section: one (--h:1) or two (--h:2) screens tall at least, h2 first, top-aligned.
+     min-height (not height) so content never overlaps the next section in a second language. */
+  .section {
+    --h: 1;
+    min-height: calc(var(--h) * 100vh);
+    min-height: calc(var(--h) * 100svh);
+    padding-top: 96px;
+    padding-bottom: 72px;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-top: 120px;
+      padding-bottom: 96px;
+    }
+  }
+
+  /* .g2: a two-screen section as two groups — row 2 starts 120px under the second screen's top,
+     so each 1440x900 tile reads as one section. Below 1024px the rows simply stack. */
+  .g2-row2 {
+    margin-top: 6rem;
+  }
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .g2-row1 {
+      min-height: calc(100vh - 216px);
+      min-height: calc(100svh - 216px);
+    }
+    .g2-row2 {
+      margin-top: 216px;
+    }
+  }
+
+  .card {
+    background-color: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+
+  /* Text link: underline drawn from the left on hover (240ms), resting hairline. */
+  .link {
+    color: var(--accent-text);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--border-strong), var(--border-strong));
+    background-size: 0% 1px, 100% 1px;
+    background-position: 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 240ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      background-size: 100% 1px, 100% 1px;
+    }
+  }
+
+  /* Linked card / row: lifts 2px on hover, presses on click. */
+  .lift {
+    transition:
+      transform 200ms var(--ease-out),
+      border-color 200ms var(--ease-hover),
+      background-color 200ms var(--ease-hover);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+  }
+  .lift:active {
+    transform: translateY(0) scale(0.99);
+    transition-duration: 120ms;
+  }
+
+  /* A picture inside a linked frame zooms 1.025 on hover, never past its frame. */
+  .zoom-frame {
+    overflow: hidden;
+  }
+  .zoom-frame .zoom {
+    transition: transform 400ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .zoom-frame .zoom,
+    .zoom-frame:hover .zoom {
+      transform: scale(1.025);
+    }
+  }
+
+  .hero-ground {
+    background-image: var(--hero-ground);
+  }
+
+  /* "Temsilî arayüz" tag sitting on a mockup frame's corner (not a caption). */
+  .mock-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
   }
 }
 
-/*
- * Press feedback + hover colours in ONE transition list (T33, motion M3). A utility (not a
- * component class) so it lives in the same layer as Tailwind's transition-* utilities —
- * elements using .pressable must not add their own transition-* classes.
- * transform 140ms --ease-out (05b §3) · colours/border/filter 200ms --ease-hover.
- */
+/* Press feedback + hover colours in ONE transition list. */
 @utility pressable {
   transition:
     transform 140ms var(--ease-out),
     background-color 200ms var(--ease-hover),
     border-color 200ms var(--ease-hover),
     color 200ms var(--ease-hover),
-    filter 200ms var(--ease-hover);
+    box-shadow 200ms var(--ease-hover);
   &:active {
     transform: scale(0.97);
   }
 }
 
-@layer components {
-  .card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-  }
-  /* Optional static grain (never animated). */
-  .card-noise {
-    position: relative;
-    isolation: isolate;
-  }
-  .card-noise::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    opacity: 0.035;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
-  .hero-glow {
-    background-image: var(--hero-glow);
+/* Project tone dot: the project's accent as --tone (content data). Light theme darkens it. */
+@utility tone-dot {
+  background-color: var(--tone);
+  &:where([data-theme="light"] *) {
+    background-color: color-mix(in oklab, var(--tone) 70%, black);
   }
 }
 
-/* <Reveal>: hidden only when html.js is set — the inline boot observer sets it once it is
-   running (app/[locale]/layout.tsx), so no hydration dependency. 05 §7.5 */
-[data-reveal] {
+/* ── 6) Nav (fixed, opaque, hairline) + full-screen menu ──────────────── */
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  height: 64px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+}
+.nav-link {
+  position: relative;
+}
+.nav-link[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.site-menu {
   transition:
-    opacity 560ms var(--ease-out),
-    transform 560ms var(--ease-out);
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
-html.js [data-reveal]:not([data-revealed]) {
-  opacity: 0;
-  transform: translateY(16px);
-}
-@media print {
-  html.js [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-/* Sidebar collapse (state on <html data-sidebar>, set pre-paint from cookie).
-   Instant — no width transition (05 §7.7 #9: layout property, keyboard-triggered; T33). */
-.app-sidebar {
-  width: 252px;
-}
-html[data-sidebar="collapsed"] .app-sidebar {
-  width: 68px;
-}
-html[data-sidebar="collapsed"] .app-sidebar [data-sidebar-label] {
-  display: none;
-}
-/* Nested sub-products (T41) have no icon of their own → hidden in the 68px rail. */
-html[data-sidebar="collapsed"] .app-sidebar [data-nav-child] {
-  display: none;
-}
-
-/* Mobile drawer (native <dialog>). Enter uses @starting-style; exit is instant. */
-.app-drawer {
-  transition: transform 320ms var(--ease-drawer);
-}
-.app-drawer[open] {
-  transform: translateX(0);
+.site-menu[open] {
   @starting-style {
-    transform: translateX(-100%);
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
-.app-drawer::backdrop {
-  background: rgb(0 0 0 / 0.5);
-  transition: background-color 200ms var(--ease-out);
+.site-menu::backdrop {
+  background: transparent;
 }
-.app-drawer[open]::backdrop {
-  @starting-style {
-    background: rgb(0 0 0 / 0);
-  }
-}
-
-/* Scroll lock behind any open modal <dialog> (drawer, share) — T33 ux m2. */
 html:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* ── 6) Reduced motion / transparency (lotlist block + 05 §7.8) ────────── */
+/* ── 7) Hero entrance (once per visit; transform only — nothing starts at opacity 0) ── */
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: translateY(20px) scale(0.985);
+  }
+}
+@keyframes hero-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+html.m-enter:not([data-hero-seen]) [data-enter] .enter-rise {
+  animation: hero-rise 640ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+html.m-enter:not([data-hero-seen]) [data-enter] .enter-media {
+  animation: hero-settle 760ms var(--ease-out) both;
+  animation-delay: 80ms;
+}
+.breathe {
+  animation: hero-breathe 2.4s var(--ease-in-out) 2 both;
+}
+
+/* ── 8) Moment: pinned chapters (featured products) ───────────────────── */
+/* Rest (no JS, <1024px, short screen, reduced motion, print): one row per step.
+   Live (.is-live): the section is two screens, its stage sticks for one screen of scroll. */
+[data-moment="pinned-chapters"] .pc-step-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+[data-moment="pinned-chapters"] .pc-step-body > div {
+  min-height: 0;
+  overflow: hidden;
+}
+[data-moment="pinned-chapters"].is-live {
+  height: 200vh;
+  height: 200svh;
+  min-height: 0;
+  padding: 0;
+}
+[data-moment="pinned-chapters"].is-live .pc-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 112px;
+  padding-bottom: 48px;
+  box-sizing: border-box;
+}
+[data-moment="pinned-chapters"].is-live .pc-step {
+  border-left-color: var(--border);
+  transition: border-color 300ms ease;
+}
+[data-moment="pinned-chapters"].is-live .pc-step-title {
+  color: var(--fg-muted);
+  transition: color 300ms ease;
+}
+[data-moment="pinned-chapters"].is-live .pc-step-body {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 300ms ease;
+}
+[data-moment="pinned-chapters"].is-live .pc-step.is-on {
+  border-left-color: var(--accent);
+}
+[data-moment="pinned-chapters"].is-live .pc-step.is-on .pc-step-title {
+  color: var(--fg);
+}
+[data-moment="pinned-chapters"].is-live .pc-step.is-on .pc-step-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+[data-moment="pinned-chapters"] .pc-visual {
+  transition:
+    opacity 480ms ease,
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-moment="pinned-chapters"] .pc-visual:not(.is-on) {
+  opacity: 0;
+  transform: scale(1.03);
+}
+[data-moment="pinned-chapters"] .pc-visual.is-past {
+  transform: scale(1);
+}
+@media print {
+  [data-moment="pinned-chapters"].is-live {
+    height: auto;
+  }
+}
+
+/* ── 9) Reduced motion / transparency ─────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -357,20 +509,17 @@ html:has(dialog[open]) {
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
-  .pressable:active {
+  html [data-enter] .enter-rise,
+  html [data-enter] .enter-media,
+  .breathe {
+    animation: none !important;
+  }
+  .pressable:active,
+  .lift:hover,
+  .lift:active {
     transform: none;
   }
-  /* Choreography collapses (05 §7.8): no movement, no delay, groups fade together in 200ms. */
-  html.js [data-reveal] {
-    transition: opacity 200ms var(--ease-out) !important;
-  }
-  html.js [data-reveal]:not([data-revealed]) {
-    transform: none;
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .app-header {
-    background-color: var(--bg) !important;
-    backdrop-filter: none !important;
+  .zoom-frame .zoom {
+    transform: none !important;
   }
 }

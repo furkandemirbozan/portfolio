@@ -5,37 +5,40 @@ export type ButtonVariant = "primary" | "secondary" | "ghost" | "link";
 export type ButtonSize = "sm" | "md" | "icon";
 
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium select-none " +
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-semibold select-none " +
   "disabled:pointer-events-none disabled:opacity-50 " +
   "[&_svg]:size-4 [&_svg]:shrink-0";
 
+/**
+ * v2 button look = "tonal" (taste deal): one filled cobalt primary per view, every secondary a
+ * cobalt tint with cobalt text. Hover steps the tone, press scales (.pressable).
+ */
 const variants: Record<ButtonVariant, string> = {
-  // Lemon is a FILL only (05b §1).
-  primary: "bg-accent text-accent-fg hover:brightness-[1.06]",
-  secondary: "border border-border-strong bg-surface text-fg hover:bg-elevated",
+  primary:
+    "bg-accent text-accent-fg hover:bg-[color-mix(in_oklab,var(--accent)_86%,black)] dark:hover:bg-[color-mix(in_oklab,var(--accent)_86%,white)]",
+  secondary:
+    "bg-accent-soft text-accent-text hover:bg-[color-mix(in_oklab,var(--accent-text)_16%,transparent)]",
   ghost: "text-fg-muted hover:bg-overlay hover:text-fg",
-  link: "rounded-none px-0 font-mono transition-[text-decoration-color] duration-200 ease-hover text-accent-text underline decoration-border-strong underline-offset-4 hover:decoration-current",
+  link: "link h-auto rounded-none px-0 font-medium",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 rounded-control px-3 text-[13px]",
-  md: "h-11 rounded-control px-5 text-[15px]",
-  // ≥44px touch target below lg (05 §10), 36px with a mouse-first layout.
-  icon: "size-11 rounded-control lg:size-9",
+  sm: "h-11 rounded-control px-4 text-[14px]",
+  md: "h-11 rounded-control px-6 text-[15px]",
+  // ≥44px touch target everywhere.
+  icon: "size-11 rounded-control",
 };
 
 /**
- * Non-link variants get `.pressable` (tokens.css @utility: press scale + colour transitions in
- * one list) — don't add transition-* classes on top.
- * Class recipe for anything that should look like a button — use it on
- * next-intl `<Link>` / `<a>` too: `<Link className={buttonClasses({ variant: "primary" })}>`.
+ * Class recipe for anything that should look like a button — use it on next-intl `<Link>` /
+ * `<a>` too. Non-link variants get `.pressable` (tokens.css): don't add transition-* on top.
  */
 export function buttonClasses({
   variant = "primary",
   size = "md",
   className,
 }: { variant?: ButtonVariant; size?: ButtonSize; className?: string } = {}) {
-  return cn(base, variant !== "link" && "pressable", variants[variant], variant === "link" ? "h-auto" : sizes[size], className);
+  return cn(base, variant !== "link" && "pressable", variants[variant], variant === "link" ? "" : sizes[size], className);
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {

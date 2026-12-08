@@ -22,7 +22,7 @@ function emit(id: string | null) {
 function observeSections() {
   if (!observer) return;
   observer.disconnect();
-  document.querySelectorAll<HTMLElement>("main section[id]").forEach((el) => observer!.observe(el));
+  document.querySelectorAll<HTMLElement>("main section[id], footer[id]").forEach((el) => observer!.observe(el));
 }
 
 function start() {

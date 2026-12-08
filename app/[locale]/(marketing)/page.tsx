@@ -1,41 +1,25 @@
-import { getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { About } from "@/components/marketing/about/About";
-import { Contact } from "@/components/marketing/contact/Contact";
 import { Experience } from "@/components/marketing/experience/Experience";
 import { Hero } from "@/components/marketing/hero/Hero";
-import { FeaturedProjects, ProjectGrid } from "@/components/marketing/projects";
+import { Featured, ProjectIndex } from "@/components/marketing/projects";
 import { WhatIDo } from "@/components/marketing/what-i-do/WhatIDo";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { getSite, t, type Locale } from "@/lib/content";
 
 /**
- * Landing page. Section order + ids are fixed (05 §5, config/navigation.ts anchors):
- * hero → featured → projects → what-i-do → experience → about → contact.
- * T22's FeaturedProjects / ProjectGrid render content only; the <Section id> wrapper
- * (anchor + heading) lives here so the ids stay owned by one file.
+ * Landing page (v2). Section order + ids are fixed (config/navigation.ts anchors):
+ * hero → featured → projects → what-i-do → experience → about; contact is the closing footer
+ * (components/shell/SiteFooter.tsx). Every section is one or two screens, parted by space only.
  */
 export default async function HomePage() {
-  const locale = (await getLocale()) as Locale;
-  const site = getSite();
-
+  const ts = await getTranslations("sections");
   return (
     <>
       <Hero />
-      {/* First screen at ≥900px tall (and the LCP image at 1920×1200) → never behind a Reveal
-          (05 §7.5, T30 M1). */}
-      <Section id="featured" title={t(site.sections.featured, locale)}>
-        <FeaturedProjects />
-      </Section>
-      <Section id="projects" title={t(site.sections.projects, locale)}>
-        <Reveal>
-          <ProjectGrid />
-        </Reveal>
-      </Section>
+      <Featured />
+      <ProjectIndex title={ts("projects")} />
       <WhatIDo />
       <Experience />
       <About />
-      <Contact />
     </>
   );
 }

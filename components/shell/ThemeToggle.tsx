@@ -11,7 +11,7 @@ import { buttonClasses } from "@/components/ui/Button";
  * Also keeps <meta name="theme-color"> on the SITE theme (T33, ux M5; the boot script in
  * app/[locale]/layout.tsx does the same on load). Values = --bg of each theme (tokens.css).
  */
-const THEME_COLOR = { dark: "#0c0d0f", light: "#f6f6f3" } as const;
+const THEME_COLOR = { dark: "#0b0c0e", light: "#eef0f3" } as const;
 
 export function ThemeToggle() {
   const t = useTranslations("theme");
@@ -25,7 +25,7 @@ export function ThemeToggle() {
       onClick={() => {
         const next = resolvedTheme === "light" ? "dark" : "light";
         setTheme(next);
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[next]);
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", THEME_COLOR[next]));
       }}
       className={buttonClasses({ variant: "ghost", size: "icon" })}
     >

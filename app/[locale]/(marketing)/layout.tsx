@@ -1,6 +1,6 @@
-import { AppFrame } from "@/components/shell/AppFrame";
+import { SiteFrame } from "@/components/shell/SiteFrame";
 
-/** MarketingShell = lotlist-style app frame (05b §4) around today's portfolio pages. */
+/** v2 frame: fixed top bar, full-width sections, closing footer (tasks/09-design-v2.md). */
 export default function MarketingLayout({ children }: LayoutProps<"/[locale]">) {
-  return <AppFrame>{children}</AppFrame>;
+  return <SiteFrame>{children}</SiteFrame>;
 }

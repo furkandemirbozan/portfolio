@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-/** "Skip to content" — lemon fill, visible on focus only. Target: <main id="main">. */
+/** "Skip to content" — cobalt fill, visible on focus only. Target: <main id="main">. */
 export async function SkipLink() {
   const t = await getTranslations("a11y");
   return (

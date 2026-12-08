@@ -1,5 +1,5 @@
 // Server-only Open Graph card renderer (T23) used by the home and project opengraph-image routes.
-// lotlist theme: graphite background, lemon accent; Geist + Geist Mono read from the local
+// v2 "Katalog" theme: cool-grey paper, cobalt accent (light theme values); Geist + Geist Mono read from the local
 // `geist` package at build time (no remote fetch). Raw hex is allowed here: next/og cannot
 // read CSS variables. Values mirror styles/tokens.css (dark theme).
 import { readFile } from "node:fs/promises";
@@ -11,15 +11,15 @@ import { siteUrl } from "@/lib/seo";
 export const ogSize = { width: 1200, height: 630 };
 
 const c = {
-  bg: "#0c0d0f",
-  surface: "#141518",
-  border: "#25282d",
-  fg: "#f2f3f0",
-  muted: "#a4a8ae",
-  subtle: "#70747b",
-  accent: "#c8f04a",
-  accentFg: "#14180a",
-  accentText: "#d4f56c",
+  bg: "#eef0f3",
+  surface: "#ffffff",
+  border: "#d5d9e0",
+  fg: "#0b0c0e",
+  muted: "#4f5663",
+  subtle: "#7b828e",
+  accent: "#1f2de6",
+  accentFg: "#ffffff",
+  accentText: "#1f2de6",
 };
 
 const fontDir = join(process.cwd(), "node_modules", "geist", "dist", "fonts");
@@ -78,7 +78,7 @@ export async function renderOgCard({ eyebrow, title, body, path, meta, tone, byl
           padding: "64px 72px",
           backgroundColor: c.bg,
           backgroundImage:
-            "radial-gradient(120% 140% at 0% 0%, rgba(200,240,74,0.13), rgba(200,240,74,0) 55%)",
+            "radial-gradient(80% 90% at 75% 0%, rgba(31,45,230,0.12), rgba(31,45,230,0) 70%)",
           color: c.fg,
           fontFamily: "Geist",
         }}
@@ -155,7 +155,7 @@ export async function renderOgCard({ eyebrow, title, body, path, meta, tone, byl
           </div>
         </div>
 
-        {/* Footer: url + meta, lemon rule */}
+        {/* Footer: url + meta, cobalt rule */}
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ display: "flex", height: 4, width: 96, borderRadius: 2, backgroundColor: c.accent }} />
           <div

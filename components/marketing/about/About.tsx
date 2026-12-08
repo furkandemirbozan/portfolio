@@ -1,15 +1,16 @@
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
+import { brand } from "@/config/brand";
 import { getExperience, getSite, t, type Locale } from "@/lib/content";
 
 /**
- * "Hakkımda": long about text + compact mono "credits" table (05 §5.6, idea from hero C).
- * Every value is derived from content/ — nothing is written here.
+ * "Hakkımda": the first paragraph set large, the rest as body text; beside it the owner's
+ * photograph and the mono "credits" table. Every value comes from content/.
  */
 export async function About() {
   const locale = (await getLocale()) as Locale;
   const ta = await getTranslations("about");
+  const th = await getTranslations("hero");
   const site = getSite();
   const { experience, education } = getExperience();
 
@@ -19,9 +20,7 @@ export async function About() {
   const rows: { key: string; label: string; value: string }[] = [
     { key: "role", label: ta("role"), value: t(site.title, locale) },
     { key: "location", label: ta("location"), value: t(site.location, locale) },
-    ...(currentJob
-      ? [{ key: "now", label: ta("now"), value: `${t(currentJob.role, locale)} · ${currentJob.org}` }]
-      : []),
+    ...(currentJob ? [{ key: "now", label: ta("now"), value: `${t(currentJob.role, locale)} · ${currentJob.org}` }] : []),
     ...(currentStudy
       ? [{ key: "studying", label: ta("studying"), value: `${t(currentStudy.role, locale)} · ${currentStudy.org}` }]
       : []),
@@ -31,32 +30,51 @@ export async function About() {
       value: site.languages.map((l) => `${t(l.name, locale)} (${t(l.level, locale)})`).join(" · "),
     },
   ];
+  const [first, ...rest] = t(site.about.long, locale);
 
   return (
-    <Section id="about" title={t(site.about.heading, locale)}>
-      <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-        <div className="flex max-w-text flex-col gap-4 text-[15.5px] leading-[1.7] text-fg-muted">
-          {t(site.about.long, locale).map((p, i) => (
-            <p key={i} className={i === 0 ? "text-pretty text-fg" : "text-pretty"}>
-              {p}
-            </p>
-          ))}
+    <section id="about" aria-labelledby="about-title" className="section">
+      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-7">
+          <h2 id="about-title" className="text-h2">
+            {t(site.about.heading, locale)}
+          </h2>
+          <p className="mt-8 text-[clamp(1.25rem,1rem+0.9vw,1.75rem)] leading-[1.4] font-medium tracking-[-0.02em] text-pretty">
+            {first}
+          </p>
+          <div className="mt-6 flex max-w-[62ch] flex-col gap-4 text-[16px] leading-[1.7] text-fg-muted">
+            {rest.map((p) => (
+              <p key={p} className="text-pretty">
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
 
-        <aside aria-labelledby="about-credits" className="lg:pt-1">
-          <h3 id="about-credits" className="text-eyebrow mb-4 text-fg-muted">
+        <aside aria-labelledby="about-credits" className="lg:col-span-4 lg:col-start-9 lg:pt-3">
+          <span className="block size-28 overflow-hidden rounded-full bg-overlay">
+            <Image
+              src={brand.avatar}
+              alt={th("avatarAlt")}
+              width={112}
+              height={112}
+              sizes="112px"
+              className="size-full scale-[1.06] object-cover"
+            />
+          </span>
+          <h3 id="about-credits" className="text-meta mt-8 text-fg-muted">
             {ta("credits")}
           </h3>
-          <dl className="card divide-y divide-border">
+          <dl className="mt-3">
             {rows.map((r) => (
-              <div key={r.key} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 px-4 py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:px-5">
-                <dt className="text-meta pt-px text-fg-muted">{r.label}</dt>
-                <dd className="text-[14px] leading-snug text-pretty">{r.value}</dd>
+              <div key={r.key} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 border-t border-border py-3">
+                <dt className="text-micro pt-0.5 text-fg-muted">{r.label}</dt>
+                <dd className="text-[15px] leading-snug text-pretty">{r.value}</dd>
               </div>
             ))}
           </dl>
         </aside>
-      </Reveal>
-    </Section>
+      </div>
+    </section>
   );
 }

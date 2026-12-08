@@ -1,10 +1,6 @@
-import { Briefcase, GraduationCap, type LucideIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
 import { getExperience, getSite, t, type Locale } from "@/lib/content";
 import type { TimelineItem } from "@/content/experience";
-import { cn } from "@/lib/utils";
 import { EmployerName } from "./EmployerName";
 
 /** "2024-12" → "12/2024", "2023" → "2023" (data dates; no Date() needed). */
@@ -14,9 +10,9 @@ function fmt(d: string) {
 }
 
 /**
- * "Deneyim": work and education as two separate timelines (05 §6 TimelineItem).
- * Static — the line is never drawn, items never enter one by one (05 §7.7 #5); only the
- * whole group reveals once.
+ * "Deneyim" — a ledger: the dates in mono on the left, the role and the organisation, the points
+ * on the right; education as a second, quieter ledger. Static. The current employer's name goes
+ * through <EmployerName> (hidden key toggle; the alternate string is never in server output).
  */
 export async function Experience() {
   const locale = (await getLocale()) as Locale;
@@ -25,120 +21,69 @@ export async function Experience() {
   const { experience, education, labels } = getExperience();
 
   const range = (item: TimelineItem) => {
-    const end = item.end
-      ? fmt(item.end)
-      : t(item.kind === "work" ? labels.present : labels.ongoing, locale);
+    const end = item.end ? fmt(item.end) : t(item.kind === "work" ? labels.present : labels.ongoing, locale);
     return te("dateRange", { start: fmt(item.start), end });
   };
+  const badge = (item: TimelineItem) =>
+    item.kind === "bootcamp"
+      ? te("bootcamp")
+      : item.end === null
+        ? item.kind === "work"
+          ? te("current")
+          : null // the range already reads "– ongoing"
+        : null;
 
-  return (
-    <Section id="experience" title={t(site.sections.experience, locale)}>
-      <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-        <Timeline
-          id="experience-work"
-          heading={te("work")}
-          icon={Briefcase}
-          items={experience}
-          range={range}
-          locale={locale}
-          badge={(item) => (item.end === null ? te("current") : null)}
-        />
-        <Timeline
-          id="experience-education"
-          heading={t(site.sections.education, locale)}
-          icon={GraduationCap}
-          items={education}
-          range={range}
-          locale={locale}
-          badge={(item) =>
-            item.kind === "bootcamp" ? te("bootcamp") : item.end === null ? t(labels.ongoing, locale) : null
-          }
-          compact
-        />
-      </Reveal>
-    </Section>
+  const rows = (items: TimelineItem[], quiet: boolean) => (
+    <ol className="flex flex-col">
+      {items.map((item) => {
+        const points = t(item.points, locale);
+        const label = badge(item);
+        return (
+          <li key={item.id} className="grid gap-x-6 gap-y-2 border-t border-border py-6 lg:grid-cols-12">
+            <p className="text-micro num flex flex-wrap items-center gap-2 self-start pt-1.5 text-fg-muted lg:col-span-3">
+              <span>{range(item)}</span>
+              {label ? (
+                <span className="rounded-chip bg-accent-soft px-1.5 py-0.5 text-accent-text">{label}</span>
+              ) : null}
+            </p>
+            <div className="lg:col-span-4">
+              <h4 className={quiet ? "text-[17px] font-semibold tracking-[-0.01em]" : "text-h3"}>{t(item.role, locale)}</h4>
+              <p className="mt-0.5 text-[15px] text-fg-muted">
+                {item.orgAltToggle ? <EmployerName name={item.org} /> : item.org}
+                {item.location ? <span> · {t(item.location, locale)}</span> : null}
+              </p>
+            </div>
+            {points.length > 0 ? (
+              <ul className="flex flex-col gap-1.5 text-[15px] leading-relaxed text-fg-muted lg:col-span-5">
+                {points.map((p) => (
+                  <li key={p} className="relative pl-4 text-pretty">
+                    <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2 bg-fg-subtle" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </li>
+        );
+      })}
+    </ol>
   );
-}
 
-function Timeline({
-  id,
-  heading,
-  icon: Icon,
-  items,
-  range,
-  locale,
-  badge,
-  compact = false,
-}: {
-  id: string;
-  heading: string;
-  icon: LucideIcon;
-  items: TimelineItem[];
-  range: (item: TimelineItem) => string;
-  locale: Locale;
-  badge: (item: TimelineItem) => string | null;
-  compact?: boolean;
-}) {
   return (
-    <div className={cn(compact && "lg:border-l lg:border-border lg:pl-12")}>
-      <h3 id={id} className="text-eyebrow mb-5 flex items-center gap-2 text-fg-muted">
-        <Icon aria-hidden className="size-3.5" />
-        {heading}
-      </h3>
-      <ol aria-labelledby={id} className="relative">
-        {items.map((item, i) => {
-          const current = item.end === null;
-          const label = badge(item);
-          const points = t(item.points, locale);
-          const last = i === items.length - 1;
-          return (
-            <li key={item.id} className="relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 sm:gap-x-4">
-              {/* rail: 1px line + 7px dot (current work = lemon fill) */}
-              <div aria-hidden className="relative flex justify-center">
-                {!last ? <span className="absolute top-3 bottom-0 w-px bg-border" /> : null}
-                <span
-                  className={cn(
-                    "relative mt-[7px] size-[9px] rounded-full",
-                    current && item.kind === "work"
-                      ? "bg-accent"
-                      : "border border-border-strong bg-bg",
-                  )}
-                />
-              </div>
-              <div className={cn(last ? "pb-0" : compact ? "pb-7" : "pb-9")}>
-                <p className="text-meta num flex flex-wrap items-center gap-x-2 gap-y-1 text-fg-muted">
-                  <span>{range(item)}</span>
-                  {item.location ? (
-                    <>
-                      <span aria-hidden>·</span>
-                      <span>{t(item.location, locale)}</span>
-                    </>
-                  ) : null}
-                  {label ? (
-                    <span className="text-micro rounded-chip border border-border-strong px-1.5 py-0.5 tracking-normal text-fg-muted normal-case">
-                      {label}
-                    </span>
-                  ) : null}
-                </p>
-                <h4 className="text-h3 mt-1.5">{t(item.role, locale)}</h4>
-                <p className="mt-0.5 text-[14px] text-fg-muted">
-                  {item.orgAltToggle ? <EmployerName name={item.org} /> : item.org}
-                </p>
-                {points.length > 0 ? (
-                  <ul className="mt-3 flex flex-col gap-1.5 text-[14.5px] leading-relaxed text-fg-muted">
-                    {points.map((p) => (
-                      <li key={p} className="relative pl-4 text-pretty">
-                        <span aria-hidden className="absolute top-[0.7em] left-0 size-1 rounded-full bg-fg-subtle" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
+    <section id="experience" aria-labelledby="experience-title" className="section" style={{ "--h": 2 } as React.CSSProperties}>
+      <div className="wrap">
+        <div className="g2-row1">
+          <h2 id="experience-title" className="text-h2">
+            {t(site.sections.experience, locale)}
+          </h2>
+          <h3 className="text-meta mt-10 mb-2 text-fg-muted">{te("work")}</h3>
+          {rows(experience, false)}
+        </div>
+        <div className="g2-row2">
+          <h3 className="text-meta mb-2 text-fg-muted">{t(site.sections.education, locale)}</h3>
+          {rows(education, true)}
+        </div>
+      </div>
+    </section>
   );
 }

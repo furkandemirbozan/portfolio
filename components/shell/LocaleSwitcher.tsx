@@ -15,7 +15,7 @@ export function LocaleSwitcher() {
     <div
       role="group"
       aria-label={t("label")}
-      className="flex h-11 items-center rounded-control border border-border p-0.5 lg:h-9"
+      className="flex h-11 items-center rounded-control border border-border p-0.5"
     >
       {routing.locales.map((locale) => {
         const current = locale === active;
@@ -28,7 +28,7 @@ export function LocaleSwitcher() {
             hrefLang={locale}
             aria-current={current ? "true" : undefined}
             className={cn(
-              "text-micro grid h-full min-w-11 place-items-center rounded-[7px] px-2 lg:min-w-8",
+              "text-micro grid h-full min-w-11 place-items-center rounded-[4px] px-2",
               current ? "bg-overlay text-fg" : "text-fg-muted hover:text-fg",
             )}
           >

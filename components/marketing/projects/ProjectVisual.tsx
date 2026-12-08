@@ -55,19 +55,22 @@ export function ProjectVisual({
   locale,
   variant = "hero",
   priority = false,
+  imageIndex = 0,
   className,
 }: {
   project: Project;
   locale: Locale;
   variant?: "hero" | "thumb";
   priority?: boolean;
+  /** Which real image leads (the home hero already shows Lotlist's first one). */
+  imageIndex?: number;
   className?: string;
 }) {
-  const img = project.images[0];
+  const img = project.images[imageIndex] ?? project.images[0];
   const thumb = variant === "thumb";
 
   if (img) {
-    const src = img.lead ?? { src: img.src, width: img.width ?? 1200, height: img.height ?? 800 };
+    const src = (imageIndex === 0 ? img.lead : undefined) ?? { src: img.src, width: img.width ?? 1200, height: img.height ?? 800 };
     const picture = (
       <Image
         src={src.src}
@@ -76,19 +79,19 @@ export function ProjectVisual({
         height={src.height}
         priority={priority}
         sizes={thumb ? "(min-width: 1280px) 480px, (min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 960px, 100vw"}
-        className="size-full object-cover object-top"
+        className="zoom size-full object-cover object-top"
       />
     );
     const host = liveHost(project);
     if (host) {
       return (
         <BrowserFrame url={host} className={className}>
-          <div className={thumb ? "aspect-[16/10]" : "aspect-[16/10] sm:aspect-[16/9]"}>{picture}</div>
+          <div className={cn("zoom-frame", thumb ? "aspect-[16/10]" : "aspect-[16/10] sm:aspect-[16/9]")}>{picture}</div>
         </BrowserFrame>
       );
     }
     return (
-      <div className={cn("overflow-hidden rounded-card border border-border bg-elevated", className)}>
+      <div className={cn("zoom-frame overflow-hidden rounded-frame border border-border bg-elevated", className)}>
         <div className={thumb ? "aspect-[16/10]" : "aspect-[16/10] sm:aspect-[16/9]"}>{picture}</div>
       </div>
     );
@@ -100,11 +103,18 @@ export function ProjectVisual({
     <div
       role="img"
       aria-label={`${projectStrings[locale].mockupLabel}: ${projectTitle(project, locale)}`}
-      className={className}
+      className={cn("relative", className)}
     >
       <div aria-hidden>
         <Mockup project={project} locale={locale} compact={thumb} />
       </div>
+      {/* Visible "Illustrative interface" tag on the frame's corner (no caption under pictures). */}
+      <span
+        aria-hidden
+        className="mock-tag text-micro rounded-chip border border-border bg-elevated px-2 py-1 text-fg-muted"
+      >
+        {projectStrings[locale].mockupLabel}
+      </span>
     </div>
   );
 }

@@ -1,94 +1,128 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { BrowserFrame } from "@/components/mockups/BrowserFrame";
 import { buttonClasses } from "@/components/ui/Button";
 import { brand } from "@/config/brand";
-import { getSite, t, type Locale } from "@/lib/content";
-import { heroEntranceCss } from "./hero-entrance";
+import { Link } from "@/i18n/navigation";
+import { getFeatured, getSite, projectTitle, t, type Locale } from "@/lib/content";
 import { HeroSeen, heroSeenScript } from "./HeroSeen";
 
-const delay = (ms: number) => ({ "--hero-delay": `${ms}ms` }) as CSSProperties;
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * Hero A "Opening credits" (05 §8) in the lotlist frame (05b §4).
- * Server component: all text is in the static HTML (LCP = the name), the entrance is CSS.
- * No <Reveal> here — first-screen content never waits for an observer.
+ * Hero "split" (v2, taste deal): words on the left (span 5), the real product on the right
+ * (span 6, start 7) — Lotlist's live screen in a browser window — with one opaque float card
+ * (the owner's photo, name, role) on its lower left.
+ * Server component: all text is static HTML. Entrance = CSS, transform only (tokens.css §7):
+ * nothing starts at opacity 0; once per visit (HeroSeen); none under reduced motion.
  */
 export async function Hero() {
   const locale = (await getLocale()) as Locale;
   const tr = await getTranslations("hero");
-  const ta = await getTranslations("actions");
   const site = getSite();
   const city = t(site.location, locale).split(",")[0];
+  const lead = getFeatured()[0];
+  const img = lead.images[0];
+  const shot = img.lead ?? { src: img.src, width: img.width ?? 1200, height: img.height ?? 800 };
+  const host = lead.links.live ? new URL(lead.links.live).host : undefined;
 
   return (
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="hero-glow -mx-4 scroll-mt-20 px-4 pt-10 pb-14 sm:-mx-6 sm:rounded-card sm:px-6 sm:pt-16 sm:pb-20 lg:-mx-8 lg:px-8 lg:pt-20 lg:pb-24"
+      data-enter=""
+      className="hero hero--split hero-ground relative flex min-h-svh flex-col pt-[96px] pb-8 lg:pt-[120px] lg:pb-16"
     >
       <script dangerouslySetInnerHTML={{ __html: heroSeenScript }} />
-      <style href="sf-hero-entrance" precedence="default">
-        {heroEntranceCss}
-      </style>
+      <div className="wrap grid flex-1 items-start gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-6">
+        <div className="hero-text lg:col-span-5">
+          <p className="enter-rise text-meta text-fg-muted">
+            {site.name} <span aria-hidden>·</span> {t(site.title, locale)} <span aria-hidden>·</span> {city}
+          </p>
+          <h1 id="hero-title" className="enter-rise text-display mt-4" style={delay(40)}>
+            {t(site.hero.headline, locale)}
+          </h1>
+          <p className="hero__lead enter-rise text-lead mt-6 max-w-[42ch] text-fg-muted" style={delay(90)}>
+            {t(site.hero.subline, locale)}
+          </p>
+          <div
+            className="btn-row enter-rise mt-8 flex flex-col gap-3 sm:flex-row"
+            style={delay(140)}
+            role="group"
+            aria-label={tr("ctaGroup")}
+          >
+            <a href="#featured" className={buttonClasses({ variant: "primary", className: "group" })}>
+              {t(site.hero.ctaPrimary, locale)}
+              <ArrowDown
+                aria-hidden
+                className="transition-transform duration-200 ease-out group-hover:translate-y-0.5 motion-reduce:transition-none"
+              />
+            </a>
+            <a href="#contact" className={buttonClasses({ variant: "secondary" })}>
+              {t(site.hero.ctaSecondary, locale)}
+            </a>
+          </div>
+        </div>
 
-      <div className="hero-shift flex items-center gap-3">
-        <span className="relative block size-11 shrink-0 overflow-hidden rounded-full bg-overlay ring-1 ring-border">
-          <Image
-            src={brand.avatar}
-            alt={tr("avatarAlt")}
-            width={44}
-            height={44}
-            sizes="44px"
-            loading="eager"
-            className="size-full scale-[1.06] object-cover"
-          />
-        </span>
-        <p className="text-meta text-fg-muted">
-          {t(site.title, locale)} <span aria-hidden className="text-fg-muted">·</span> {city}
-        </p>
+        <div className="hero__media enter-media relative lg:col-span-6 lg:col-start-7 lg:h-full">
+          <BrowserFrame url={host} className="rounded-frame lg:flex lg:h-full lg:flex-col">
+            <div className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[360px]">
+              <Image
+                src={shot.src}
+                alt={img.alt[locale]}
+                width={shot.width}
+                height={shot.height}
+                priority
+                sizes="(min-width: 1280px) 628px, (min-width: 1024px) 50vw, 100vw"
+                className="size-full object-cover object-[0%_0%]"
+              />
+            </div>
+          </BrowserFrame>
+          {/* The one float card: who builds it. Opaque, flat, a hairline; never covers the subject. */}
+          <div className="absolute -bottom-6 left-4 flex w-[min(300px,calc(100%-2rem))] items-center gap-3 rounded-card border border-border bg-elevated p-3 sm:left-6">
+            <span className="relative block size-11 shrink-0 overflow-hidden rounded-full bg-overlay">
+              <Image
+                src={brand.avatar}
+                alt={tr("avatarAlt")}
+                width={44}
+                height={44}
+                sizes="44px"
+                className="size-full scale-[1.06] object-cover"
+              />
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[14px] font-semibold">{site.name}</span>
+              <span className="mt-1 flex items-center gap-1.5 text-[12.5px] text-fg-muted">
+                <span aria-hidden className="relative inline-flex size-2">
+                  <span className="breathe absolute inset-0 rounded-full bg-pos" />
+                  <span className="relative size-2 rounded-full bg-pos" />
+                </span>
+                <span className="truncate">
+                  {t(site.title, locale)} · {city}
+                </span>
+              </span>
+            </span>
+          </div>
+        </div>
       </div>
-
-      <h1 id="hero-title" className="hero-lead text-display mt-6 sm:mt-8">
-        {site.name}
-      </h1>
-
-      <div className="hero-shift mt-6 max-w-text sm:mt-8" style={delay(110)}>
-        <p className="text-[1.375rem] leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-[1.625rem]">
-          {t(site.hero.headline, locale)}
-        </p>
-        <p className="text-lead mt-3 text-fg-muted">{t(site.hero.subline, locale)}</p>
+      {/* Docked strip (≥1024px): the four featured products as a quiet index under the hero. */}
+      <div className="wrap mt-16 hidden lg:block">
+        <ul className="grid grid-cols-4 gap-6 border-t border-border pt-4">
+          {getFeatured().map((p, i) => (
+            <li key={p.slug}>
+              <Link href={`/projects/${p.slug}`} className="group flex min-h-11 flex-col gap-0.5">
+                <span className="text-index text-fg-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[15px] font-semibold tracking-[-0.01em] group-hover:text-accent-text">
+                  {projectTitle(p, locale)}
+                </span>
+                <span className="truncate text-[13px] text-fg-muted">{p.category[locale]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <div
-        className="hero-shift mt-8 flex flex-wrap items-center gap-3"
-        style={delay(180)}
-        role="group"
-        aria-label={tr("ctaGroup")}
-      >
-        <a href="#featured" className={buttonClasses({ variant: "primary", className: "group" })}>
-          {t(site.hero.ctaPrimary, locale)}
-          <ArrowRight
-            aria-hidden
-            className="transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />
-        </a>
-        <a href="#contact" className={buttonClasses({ variant: "secondary" })}>
-          {t(site.hero.ctaSecondary, locale)}
-        </a>
-        <a
-          href={`/cv/furkan-demirbozan-cv-${locale}.pdf`}
-          target="_blank"
-          rel="noopener"
-          type="application/pdf"
-          className={buttonClasses({ variant: "ghost" })}
-        >
-          <FileText aria-hidden />
-          {ta("downloadCv")}
-        </a>
-      </div>
-
       <HeroSeen />
     </section>
   );

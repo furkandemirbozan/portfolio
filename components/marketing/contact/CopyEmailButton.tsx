@@ -40,7 +40,7 @@ export function CopyEmailButton({
     <button
       type="button"
       onClick={copy}
-      className="pressable grid h-9 shrink-0 place-items-center rounded-control border border-border-strong bg-surface px-3 text-[13px] font-medium text-fg-muted hover:bg-elevated hover:text-fg"
+      className="pressable grid h-11 shrink-0 place-items-center rounded-control bg-accent-soft px-4 text-[14px] font-semibold text-accent-text hover:bg-[color-mix(in_oklab,var(--accent-text)_16%,transparent)]"
     >
       <span aria-hidden={copied} className={cn(fade, copied && "opacity-0")}>
         <Copy aria-hidden className="size-3.5" />

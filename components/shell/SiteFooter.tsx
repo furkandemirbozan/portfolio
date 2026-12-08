@@ -114,7 +114,7 @@ export async function SiteFooter({ sections }: { sections: ShellNavItem[] }) {
                 <a
                   href={`/cv/${cvFile}`}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   type="application/pdf"
                   className="group inline-flex min-h-11 max-w-full min-w-0 items-center gap-2 hover:text-accent-text"
                 >

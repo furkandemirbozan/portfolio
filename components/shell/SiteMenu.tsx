@@ -121,7 +121,7 @@ export function SiteMenu({ groups }: { groups: ShellNavGroup[] }) {
             <a
               href={`/cv/furkan-demirbozan-cv-${locale}.pdf`}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               type="application/pdf"
               className={buttonClasses({ variant: "secondary", size: "sm", className: "ml-auto" })}
             >

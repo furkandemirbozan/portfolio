@@ -37,7 +37,7 @@ export async function SiteHeader({ groups }: { groups: ShellNavGroup[] }) {
           <a
             href={`/cv/furkan-demirbozan-cv-${locale}.pdf`}
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             type="application/pdf"
             className={buttonClasses({ variant: "secondary", size: "sm", className: "hidden sm:inline-flex" })}
           >

@@ -626,6 +626,54 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    slug: 'rom-reklam',
+    title: 'ROM Reklam',
+    featured: false,
+    order: 9,
+    status: 'private',
+    category: { tr: 'Müşteri işi · Kurumsal web sitesi', en: 'Client work · Corporate website' },
+    tags: ['Web', 'Frontend', 'SEO'],
+    stack: ['React 19', 'Vite', 'TypeScript', 'React Router', 'Tailwind CSS', 'Motion', 'Lenis', 'react-hook-form', 'Zod'],
+    accent: '#E4572E',
+    year: 2026,
+    links: {},
+    badge: PRIVATE_BADGE,
+    icon: 'megaphone',
+    images: [],
+    i18n: {
+      tr: {
+        pitch: 'İstanbul’daki bir reklam üretim firmasının 2011’den kalma Flash sitesini hızlı, mobil uyumlu ve aranabilir bir siteye taşıdım.',
+        summary:
+          'ROM Reklam Organizasyon Merkezi için kurumsal web sitesi. Eski Flash sitedeki tüm içeriği statik bir React uygulamasına taşıdım: hizmetler, referanslar, makine parkuru, katalog ve teklif formu. Build sırasında her sayfa ayrı HTML olarak üretildiği için site sunucusuz çalışır ve arama motorlarına tamamen açıktır.',
+        problem:
+          'Eski site Flash ile yapılmıştı: bozuktu, 960 piksel sabit genişlikteydi, metinler görsellere gömülüydü ve katalog .rar dosyası olarak indiriliyordu. Mobilde açılmıyor, arama motorlarında görünmüyordu.',
+        solution:
+          'Vite + React 19 ile yazılmış, build anında her rotayı statik HTML’e çeviren (sayfa başlıkları, Open Graph, JSON-LD, sitemap) bir site. Tüm içerik tipli veri dosyalarında durduğu için ileride bir içerik yönetim sistemine taşınması kolay.',
+        highlights: [
+          'Lighthouse masaüstünde 100 / 100 / 100 / 100, CLS 0',
+          'Build anında her sayfa için statik HTML, sitemap ve JSON-LD',
+          'Rota bazlı kod bölme; animasyon kütüphaneleri yalnızca gerektiğinde yüklenir',
+          'Açık/koyu tema, Türkçe karakter kümesine indirilmiş fontlar, doğrulamalı teklif formu',
+        ],
+      },
+      en: {
+        pitch: 'I moved an Istanbul advertising production firm’s 2011 Flash site to a fast, mobile-friendly, searchable website.',
+        summary:
+          'A corporate website for ROM Reklam Organizasyon Merkezi. I moved all the content from the old Flash site into a static React app: services, references, machine park, catalogue and a quote form. Every page is rendered to its own HTML file at build time, so the site needs no server and is fully crawlable.',
+        problem:
+          'The old site was built in Flash: it was broken, fixed at 960 pixels wide, had its text baked into images and offered the catalogue as a .rar download. It did not work on phones and did not show up in search engines.',
+        solution:
+          'A Vite + React 19 site that prerenders every route to static HTML at build time (page titles, Open Graph, JSON-LD, sitemap). All content lives in typed data files, so it can move to a CMS later with little effort.',
+        highlights: [
+          'Lighthouse 100 / 100 / 100 / 100 on desktop, CLS 0',
+          'Static HTML, sitemap and JSON-LD generated per page at build time',
+          'Route-based code splitting; animation libraries load only when needed',
+          'Light/dark theme, fonts subset to the Turkish character set, a validated quote form',
+        ],
+      },
+    },
+  },
 ];
 
 export const featuredProjects: Project[] = projects

@@ -315,6 +315,10 @@ html[data-sidebar="collapsed"] .app-sidebar {
 html[data-sidebar="collapsed"] .app-sidebar [data-sidebar-label] {
   display: none;
 }
+/* Nested sub-products (T41) have no icon of their own → hidden in the 68px rail. */
+html[data-sidebar="collapsed"] .app-sidebar [data-nav-child] {
+  display: none;
+}
 
 /* Mobile drawer (native <dialog>). Enter uses @starting-style; exit is instant. */
 .app-drawer {

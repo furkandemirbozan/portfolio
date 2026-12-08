@@ -23,9 +23,22 @@ export function getFeatured(): Project[] {
   return getProjects().filter((p) => p.featured);
 }
 
-/** Non-featured projects, ordered. */
+/**
+ * Non-featured, top-level projects, ordered. Children (`parent` set, T41) are not listed on
+ * their own — they appear under their parent (sidebar, parent card, parent detail page).
+ */
 export function getOtherProjects(): Project[] {
-  return getProjects().filter((p) => !p.featured);
+  return getProjects().filter((p) => !p.featured && !p.parent);
+}
+
+/** Products that belong to `slug` (its family), ordered. */
+export function getChildProjects(slug: string): Project[] {
+  return getProjects().filter((p) => p.parent === slug);
+}
+
+/** The parent product of a child project, if any. */
+export function getParentProject(p: Project): Project | undefined {
+  return p.parent ? getProject(p.parent) : undefined;
 }
 
 /** Project title in the active locale (EN falls back to the TR/brand title). */
@@ -43,6 +56,8 @@ export function getProjectSlugs(): string[] {
 
 /**
  * Previous / next project (wraps around) for the detail page footer.
+ * Children are NOT skipped: their `order` places them right after their parent
+ * (Lotlist → FD Portföy → Shorts Factory …), so the family reads as one run (T41).
  * With exactly 2 projects prev === next → only `next` is returned (no duplicate card);
  * with 1 project there is nothing to link to.
  */

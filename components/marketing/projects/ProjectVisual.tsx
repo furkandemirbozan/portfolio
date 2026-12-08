@@ -3,6 +3,7 @@ import { BrowserFrame } from "@/components/mockups/BrowserFrame";
 import {
   AssistantScreen,
   ExpenseScreen,
+  FdPortfoyScreen,
   MacBakimScreen,
   PipelineScreen,
   PortalScreen,
@@ -36,6 +37,8 @@ function Mockup({ project, locale, compact }: { project: Project; locale: Locale
       return <ExpenseScreen accent={accent} locale={locale} />;
     case "mac-bakim":
       return <MacBakimScreen accent={accent} locale={locale} />;
+    case "fd-portfoy":
+      return <FdPortfoyScreen accent={accent} locale={locale} />;
     case "asistan-app":
       return <AssistantScreen accent={accent} locale={locale} />;
     default:

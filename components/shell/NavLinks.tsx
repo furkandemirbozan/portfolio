@@ -41,8 +41,14 @@ export function NavLinks({
             {group.label}
           </p>
           <ul className="flex flex-col gap-0.5">
-            {group.items.map((item) => {
+            {group.items.map((item, idx) => {
               const active = isActive(item, pathname, section);
+              if (item.child) {
+                return <ChildLink key={item.id} item={item} active={active} onNavigate={onNavigate} />;
+              }
+              // Parent of the open sub-product (T41): brighter text, no bar/background —
+              // keeps the family visible when the sidebar is collapsed and children are hidden.
+              const childActive = familyOf(group.items, idx).some((c) => isActive(c, pathname, section));
               const inner = (
                 <>
                   {active ? (
@@ -70,7 +76,11 @@ export function NavLinks({
                 "relative flex h-9 items-center gap-3 rounded-control px-3 text-[13px] font-medium",
                 "transition-[background-color,color] duration-200 ease-hover",
                 // Scroll-spy changes are instant (05 §7.7 #2); only hover fades.
-                active ? "bg-overlay text-fg transition-none" : "text-fg-muted hover:bg-overlay hover:text-fg",
+                active
+                  ? "bg-overlay text-fg transition-none"
+                  : childActive
+                    ? "text-fg hover:bg-overlay"
+                    : "text-fg-muted hover:bg-overlay hover:text-fg",
                 item.disabled && "cursor-default border border-dashed border-border-strong text-fg-muted hover:bg-transparent hover:text-fg-muted",
               );
               return (
@@ -97,5 +107,55 @@ export function NavLinks({
         </div>
       ))}
     </div>
+  );
+}
+
+/** Children that directly follow the item at `idx` (config puts sub-products under their parent). */
+function familyOf(items: ShellNavItem[], idx: number): ShellNavItem[] {
+  const out: ShellNavItem[] = [];
+  for (let i = idx + 1; i < items.length && items[i].child; i++) out.push(items[i]);
+  return out;
+}
+
+/**
+ * Nested sub-product row (T41): tree elbow from the parent's icon, smaller text, tone dot
+ * instead of an icon. ≥44px tall in the drawer (<lg), 32px in the desktop sidebar.
+ * Hidden when the sidebar is collapsed (tokens.css → [data-nav-child]).
+ */
+function ChildLink({
+  item,
+  active,
+  onNavigate,
+}: {
+  item: ShellNavItem;
+  active: boolean;
+  onNavigate?: () => void;
+}) {
+  return (
+    <li data-nav-child className="relative">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -top-2 left-[21px] h-[calc(50%+0.5rem)] w-2.5 rounded-bl-[6px] border-b border-l border-border-strong"
+      />
+      <Link
+        href={item.href}
+        title={item.label}
+        aria-current={active ? "page" : undefined}
+        onClick={onNavigate}
+        className={cn(
+          "relative ml-8 flex h-11 items-center gap-2.5 rounded-control pr-3 pl-2.5 text-[12.5px] font-medium lg:h-8",
+          "transition-[background-color,color] duration-200 ease-hover",
+          active ? "bg-overlay text-fg transition-none" : "text-fg-muted hover:bg-overlay hover:text-fg",
+        )}
+      >
+        {active ? (
+          <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-accent" />
+        ) : null}
+        {item.tint ? (
+          <span aria-hidden className="tone-dot size-1.5 shrink-0 rounded-full" style={tone(item.tint)} />
+        ) : null}
+        <span className="truncate">{item.label}</span>
+      </Link>
+    </li>
   );
 }

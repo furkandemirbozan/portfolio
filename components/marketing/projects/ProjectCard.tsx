@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CornerDownRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Chip } from "@/components/ui/Chip";
 import { Link } from "@/i18n/navigation";
@@ -16,21 +16,31 @@ export function ProjectCard({
   locale,
   size = "md",
   priority = false,
+  family = [],
 }: {
   project: Project;
   locale: Locale;
   size?: "lg" | "md";
   priority?: boolean;
+  /** Sub-products shown as small secondary links under the card body (T41). */
+  family?: Project[];
 }) {
   const copy = project.i18n[locale];
   const st = projectStatus(project, locale);
   const chips = project.stack.slice(0, size === "lg" ? 5 : 4);
   const extra = project.stack.length - chips.length;
 
-  return (
+  const hasFamily = family.length > 0;
+
+  const main = (
     <Link
       href={`/projects/${project.slug}`}
-      className="group card pressable flex h-full flex-col overflow-hidden hover:border-border-strong"
+      className={cn(
+        "group flex flex-col",
+        hasFamily
+          ? "flex-1"
+          : "card pressable h-full overflow-hidden hover:border-border-strong",
+      )}
     >
       <div aria-hidden className="pointer-events-none relative overflow-hidden border-b border-border bg-elevated">
         <div
@@ -78,5 +88,35 @@ export function ProjectCard({
         </div>
       </div>
     </Link>
+  );
+
+  if (!hasFamily) return main;
+
+  // Two links can't nest → the card frame moves to a wrapper; :active on the wrapper
+  // (ancestors match :active) keeps the same press feedback for both links.
+  return (
+    <div className="card pressable flex h-full flex-col overflow-hidden hover:border-border-strong">
+      {main}
+      <ul className="border-t border-border">
+        {family.map((c) => (
+          <li key={c.slug}>
+            <Link
+              href={`/projects/${c.slug}`}
+              className="group/fam flex min-h-11 items-center gap-2 px-4 text-[13px] text-fg-muted transition-[background-color,color] duration-200 ease-hover hover:bg-overlay hover:text-fg sm:px-5"
+            >
+              <CornerDownRight aria-hidden className="size-3.5 shrink-0 text-fg-subtle" />
+              <span>+</span>
+              <span aria-hidden className="tone-dot size-1.5 shrink-0 rounded-full" style={tone(c.accent)} />
+              <span className="font-medium text-fg">{projectTitle(c, locale)}</span>
+              {c.tagline ? <span>— {c.tagline[locale]}</span> : null}
+              <ArrowUpRight
+                aria-hidden
+                className="ml-auto size-3.5 shrink-0 text-fg-subtle transition-colors duration-200 ease-hover group-hover/fam:text-fg"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -20,6 +20,8 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import {
   getAdjacentProjects,
+  getChildProjects,
+  getParentProject,
   getProject,
   getProjectSlugs,
   getSite,
@@ -102,6 +104,11 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   // lotlist's notice ("Login required") sits next to its live link instead.
   const headerNotice = project.notice && !project.links.live ? project.notice[lang] : null;
   const hasGallery = project.images.length > 1;
+  // Product family (T41): a child links up to its parent, a parent lists its children.
+  const parent = getParentProject(project);
+  const familyRoot = parent ?? project;
+  const family = parent ? [parent] : getChildProjects(project.slug);
+  const familyTitle = s.family.replace("{name}", projectTitle(familyRoot, lang));
 
   const sections: { id: string; label: string }[] = [
     { id: "overview", label: s.overview },
@@ -109,6 +116,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
     { id: "solution", label: s.solution },
     { id: "tech", label: s.tech },
     { id: "highlights", label: s.highlights },
+    ...(family.length ? [{ id: "family", label: familyTitle }] : []),
     ...(hasGallery ? [{ id: "gallery", label: s.gallery }] : []),
     ...(hasLinks ? [{ id: "links", label: s.links }] : []),
   ];
@@ -117,13 +125,47 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
     <article className="pb-8">
       {/* ── Header (first screen: no reveal) ── */}
       <header className="pt-2 sm:pt-4">
-        <Link
-          href="/#projects"
-          className="text-meta -my-3.5 inline-flex items-center gap-1.5 py-3.5 text-fg-muted transition-colors duration-200 ease-hover hover:text-fg"
-        >
-          <ArrowLeft aria-hidden className="size-3.5" />
-          {s.allProjects}
-        </Link>
+        {parent ? (
+          <nav aria-label={s.breadcrumb}>
+            <ol className="text-meta flex flex-wrap items-center gap-x-2 text-fg-muted">
+              <li>
+                <Link
+                  href="/#projects"
+                  className="-my-3.5 inline-flex items-center gap-1.5 py-3.5 transition-colors duration-200 ease-hover hover:text-fg"
+                >
+                  <ArrowLeft aria-hidden className="size-3.5" />
+                  {s.allProjects}
+                </Link>
+              </li>
+              <li aria-hidden className="text-fg-subtle">
+                /
+              </li>
+              <li>
+                <Link
+                  href={`/projects/${parent.slug}`}
+                  className="-my-3.5 inline-flex items-center gap-1.5 py-3.5 transition-colors duration-200 ease-hover hover:text-fg"
+                >
+                  <span aria-hidden className="tone-dot size-1.5 rounded-full" style={tone(parent.accent)} />
+                  {projectTitle(parent, lang)}
+                </Link>
+              </li>
+              <li aria-hidden className="text-fg-subtle">
+                /
+              </li>
+              <li aria-current="page" className="text-fg">
+                {projectTitle(project, lang)}
+              </li>
+            </ol>
+          </nav>
+        ) : (
+          <Link
+            href="/#projects"
+            className="text-meta -my-3.5 inline-flex items-center gap-1.5 py-3.5 text-fg-muted transition-colors duration-200 ease-hover hover:text-fg"
+          >
+            <ArrowLeft aria-hidden className="size-3.5" />
+            {s.allProjects}
+          </Link>
+        )}
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span aria-hidden className="tone-dot size-2 rounded-full" style={tone(project.accent)} />
@@ -217,6 +259,17 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
               ))}
             </ul>
           </Block>
+          {family.length ? (
+            <Block id="family" title={familyTitle}>
+              <ul className="flex flex-col gap-3">
+                {family.map((p) => (
+                  <li key={p.slug}>
+                    <FamilyCard project={p} lang={lang} label={parent ? s.parentProduct : s.childProduct} />
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          ) : null}
         </div>
       </div>
 
@@ -247,6 +300,30 @@ function Block({ id, title, children }: { id: string; title: string; children: R
         {children}
       </section>
     </Reveal>
+  );
+}
+
+/** Sub-card linking to another member of the product family (T41). */
+function FamilyCard({ project, lang, label }: { project: Project; lang: Locale; label: string }) {
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      className="group card pressable flex items-start gap-3 p-4 hover:border-border-strong sm:p-5"
+    >
+      <span aria-hidden className="tone-dot mt-[0.55em] size-2 shrink-0 rounded-full" style={tone(project.accent)} />
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="text-eyebrow text-fg-muted">
+          {label}
+          {project.tagline ? ` · ${project.tagline[lang]}` : null}
+        </span>
+        <span className="text-h3">{projectTitle(project, lang)}</span>
+        <span className="line-clamp-2 text-[14px] leading-relaxed text-fg-muted">{project.i18n[lang].pitch}</span>
+      </span>
+      <ArrowUpRight
+        aria-hidden
+        className="mt-1 size-4 shrink-0 text-fg-subtle transition-colors duration-200 ease-hover group-hover:text-fg"
+      />
+    </Link>
   );
 }
 

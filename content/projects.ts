@@ -51,6 +51,14 @@ export type Project = {
   notice?: Localized;
   /** Suggested lucide icon name for cards without images. */
   icon?: string;
+  /**
+   * Slug of the product this one belongs to (a smaller sibling in the same family, T41).
+   * Children are shown under their parent (sidebar, parent card, parent detail page) and are
+   * never listed as top-level cards.
+   */
+  parent?: string;
+  /** Very short descriptor used when listed under its parent (e.g. "personal tracker"). */
+  tagline?: Localized;
   images: ProjectImage[];
   i18n: Localized<ProjectCopy>;
 };
@@ -156,6 +164,61 @@ export const projects: Project[] = [
           'Sector heatmaps and period returns for Borsa Istanbul and US markets',
           'A streaming AI analyst assistant that only accesses platform data',
           'A zero-downtime backend migration, verified with shadow comparison and a feature switch',
+        ],
+      },
+    },
+  },
+  // ── Lotlist family (child of lotlist; order 1.5 → prev/next right after Lotlist) ──
+  {
+    slug: 'fd-portfoy',
+    title: 'FD Portföy',
+    titleEn: 'FD Portfolio',
+    parent: 'lotlist',
+    tagline: { tr: 'kişisel takip', en: 'personal tracker' },
+    featured: false,
+    order: 1.5,
+    status: 'private',
+    category: { tr: 'FinTech · Kişisel portföy takibi', en: 'FinTech · Personal portfolio tracking' },
+    tags: ['FinTech', 'Full stack'],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Neon Postgres', 'Vercel'],
+    accent: '#AECB5C', // Lotlist lemon, slightly muted — same family
+    year: 2026,
+    links: {}, // no live / repo link on purpose (T41)
+    badge: PRIVATE_BADGE,
+    notice: { tr: 'Yatırım tavsiyesi değildir.', en: 'Not investment advice.' },
+    icon: 'chart-pie',
+    images: [], // brand-free mockup (FdPortfoyScreen)
+    i18n: {
+      tr: {
+        pitch: 'Lotlist ailesinden, kişisel ölçekte bir takip sayfası: BIST, ABD hisseleri, kripto ve gram altın/gümüş/platin tek ekranda.',
+        summary:
+          'FD Portföy, Lotlist’in küçük ve kişisel yan ürünü. Lotlist geniş bir analiz platformuyken bu uygulama tek bir şeye odaklanır: kendi varlıklarımı farklı piyasalarda tek ekranda izlemek. Varlıklar eklenir; maliyet, güncel değer, kâr/zarar ve dağılım hesaplanır. Tasarım dili Lotlist’ten gelir.',
+        problem:
+          'BIST hissesi, ABD hissesi, kripto ve gram altın gibi varlıklar ayrı uygulamalarda, ayrı para birimlerinde izlenince toplam tablo kayboluyor. Lotlist’in kapsamlı analiz ekranları ise günlük “portföyüm ne durumda” sorusu için fazla geniş.',
+        solution:
+          'Fiyatlar sunucu tarafında, kısa süreli önbellekli bir fiyat servisiyle toplanır; aynı anda gelen istekler tekilleştirilir. Gram altın, gümüş ve platin TL’ye çevrilerek hesaplanır. Portföy Neon Postgres’te saklanır ve kayıt durumu arayüzde görünür. Next.js 16 ile yazıldı, Vercel’de çalışır.',
+        highlights: [
+          'BIST, ABD hisseleri, kripto ve gram altın/gümüş/platin tek portföyde: maliyet, değer, kâr/zarar ve halka dağılım grafiği',
+          'Sunucu tarafında önbellekli fiyat servisi; hata durumunda son geçerli fiyat korunur',
+          'TL’ye çevrilmiş gram emtia fiyatları',
+          'Üstte kayan fiyat bandı',
+          'Piyasa takvimleri ve ABD Kongre işlemleri sayfaları (şimdilik örnek veriyle)',
+        ],
+      },
+      en: {
+        pitch: 'A personal-scale tracker from the Lotlist family: Turkish stocks, US stocks, crypto and gold/silver/platinum per gram on one screen.',
+        summary:
+          'FD Portfolio is Lotlist’s small, personal companion. Where Lotlist is a broad analytics platform, this app does one thing: track my own holdings across markets on a single screen. Holdings are added; cost basis, market value, P&L and allocation are calculated. The design language comes from Lotlist.',
+        problem:
+          'When Turkish stocks, US stocks, crypto and gram gold live in separate apps and currencies, the overall picture gets lost. Lotlist’s in-depth analysis screens, on the other hand, are too broad for the everyday “how is my portfolio doing” question.',
+        solution:
+          'Prices are gathered server-side by a short-lived cached price service that de-duplicates concurrent requests. Gold, silver and platinum are priced per gram in Turkish lira. The portfolio is stored in Neon Postgres and the save status is shown in the interface. Built with Next.js 16, running on Vercel.',
+        highlights: [
+          'Turkish stocks, US stocks, crypto and gold/silver/platinum per gram in one portfolio: cost, value, P&L and a donut allocation chart',
+          'Server-side cached price service; the last good price is kept when a source fails',
+          'Gram commodity prices converted to Turkish lira',
+          'A scrolling price ticker at the top',
+          'Market calendar and US Congress trades pages (sample data for now)',
         ],
       },
     },

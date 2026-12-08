@@ -1,6 +1,6 @@
 // Navigation config — the shell renders ONLY from here (05 §11.3, 05b §4).
 // Adding a future route (e.g. /apps) is one entry with `visible: true`.
-import { getFeatured } from "@/lib/content";
+import { getChildProjects, getFeatured, projectTitle } from "@/lib/content";
 
 export type NavIcon =
   | "home"
@@ -29,6 +29,10 @@ export type NavItem = {
   disabled?: boolean;
   /** Product tint (data-driven colour; only used as a small dot). */
   tint?: string;
+  /** Sub-product rendered nested under the previous item (T41 — e.g. FD Portföy under Lotlist). */
+  child?: boolean;
+  /** Literal EN label when it differs from `label` (sub-product names are translated). */
+  labelEn?: string;
 };
 
 export const navGroups = [
@@ -46,15 +50,29 @@ const explore: NavItem[] = [
 ];
 
 const products: NavItem[] = [
-  ...getFeatured().map<NavItem>((p) => ({
-    id: `product-${p.slug}`,
-    href: `/projects/${p.slug}`,
-    label: p.title,
-    icon: "product",
-    group: "products",
-    visible: true,
-    tint: p.accent,
-  })),
+  ...getFeatured().flatMap<NavItem>((p) => [
+    {
+      id: `product-${p.slug}`,
+      href: `/projects/${p.slug}`,
+      label: p.title,
+      icon: "product",
+      group: "products",
+      visible: true,
+      tint: p.accent,
+    },
+    // Family members sit right under their parent, nested (sidebar + drawer; never bottom nav).
+    ...getChildProjects(p.slug).map<NavItem>((c) => ({
+      id: `product-${c.slug}`,
+      href: `/projects/${c.slug}`,
+      label: projectTitle(c, "tr"),
+      labelEn: projectTitle(c, "en"),
+      icon: "product",
+      group: "products",
+      visible: true,
+      tint: c.accent,
+      child: true,
+    })),
+  ]),
   { id: "soon", href: "#", labelKey: "soon", icon: "soon", group: "products", visible: true, disabled: true },
 ];
 

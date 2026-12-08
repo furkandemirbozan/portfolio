@@ -28,6 +28,10 @@ export const projectStrings = {
     next: "Sonraki proje",
     notice: "Not",
     external: "(yeni sekmede açılır)",
+    family: "{name} ailesi",
+    breadcrumb: "Konum",
+    parentProduct: "Ana ürün",
+    childProduct: "Alt ürün",
     tmdb: "Bu ürün TMDB API’sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.",
   },
   en: {
@@ -55,6 +59,10 @@ export const projectStrings = {
     next: "Next project",
     notice: "Note",
     external: "(opens in a new tab)",
+    family: "{name} family",
+    breadcrumb: "Breadcrumb",
+    parentProduct: "Main product",
+    childProduct: "Sub-product",
     tmdb: "This product uses the TMDB API but is not endorsed or certified by TMDB.",
   },
 } satisfies Record<Locale, Record<string, string>>;

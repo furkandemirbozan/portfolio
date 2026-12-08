@@ -386,3 +386,145 @@ export function AssistantScreen({ accent, className, locale }: ScreenProps & { l
     </BrowserFrame>
   );
 }
+
+// ─────────────────────────── FD Portföy (holdings + allocation) ───────────────────────────
+
+// Obviously fake, round numbers — not real prices or a real portfolio (T41).
+const fdCopy = {
+  tr: {
+    ticker: [
+      ["BIST 100", "10.000", "+1,00%"],
+      ["USD/TRY", "40,00", "+0,10%"],
+      ["Gram Altın", "4.000", "-0,50%"],
+      ["BTC", "100.000", "+2,00%"],
+      ["Gram Gümüş", "50,00", "+0,20%"],
+    ],
+    kpis: [
+      ["Toplam değer", "₺100.000"],
+      ["Günlük K/Z", "+₺1.000"],
+      ["Toplam K/Z", "+₺10.000"],
+    ],
+    head: ["Varlık", "Adet", "Değer", "K/Z"],
+    rows: [
+      ["BIST Hisse A", "100", "₺40.000", "+%10"],
+      ["ABD Hisse B", "10", "₺25.000", "+%5"],
+      ["Kripto C", "0,1", "₺20.000", "-%2"],
+      ["Gram Altın", "4", "₺15.000", "+%8"],
+    ],
+    alloc: "Dağılım",
+  },
+  en: {
+    ticker: [
+      ["BIST 100", "10,000", "+1.00%"],
+      ["USD/TRY", "40.00", "+0.10%"],
+      ["Gold (g)", "4,000", "-0.50%"],
+      ["BTC", "100,000", "+2.00%"],
+      ["Silver (g)", "50.00", "+0.20%"],
+    ],
+    kpis: [
+      ["Total value", "₺100,000"],
+      ["Daily P&L", "+₺1,000"],
+      ["Total P&L", "+₺10,000"],
+    ],
+    head: ["Asset", "Qty", "Value", "P&L"],
+    rows: [
+      ["BIST Stock A", "100", "₺40,000", "+10%"],
+      ["US Stock B", "10", "₺25,000", "+5%"],
+      ["Crypto C", "0.1", "₺20,000", "-2%"],
+      ["Gold (g)", "4", "₺15,000", "+8%"],
+    ],
+    alloc: "Allocation",
+  },
+};
+
+const fdAlloc = [40, 25, 20, 15];
+// Cumulative start of each slice (percent), precomputed so render stays pure.
+const fdStarts = fdAlloc.map((_, i) => fdAlloc.slice(0, i).reduce((a, b) => a + b, 0));
+
+/** Compact portfolio screen: ticker strip, KPI row, holdings table, allocation ring. Fake data. */
+export function FdPortfoyScreen({ accent, className, locale }: ScreenProps & { locale: "tr" | "en" }) {
+  const c = fdCopy[locale];
+  const toneOf = (v: string) => (v.startsWith("-") ? "var(--neg-text)" : "var(--pos-text)");
+  const r = 36;
+  const circ = 2 * Math.PI * r;
+  return (
+    <BrowserFrame className={className}>
+      <Canvas units={60}>
+        <div className="flex items-center gap-[1.6em] overflow-hidden border-b border-border bg-elevated px-[1.4em] py-[0.7em] font-mono text-[0.75em] whitespace-nowrap">
+          {c.ticker.map(([k, v, d]) => (
+            <span key={k} className="flex items-center gap-[0.5em]">
+              <span className="text-fg-muted">{k}</span>
+              <span className="text-fg">{v}</span>
+              <span style={{ color: toneOf(d) }}>{d}</span>
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-col gap-[1em] p-[1.4em]">
+          <div className="grid grid-cols-3 gap-[1em]">
+            {c.kpis.map(([k, v], i) => (
+              <Panel key={k} className="flex flex-col gap-[0.35em]">
+                <span className="text-[0.75em] text-fg-muted">{k}</span>
+                <span className="font-mono text-[1.25em] font-semibold tracking-tight" style={{ color: i === 0 ? "var(--fg)" : "var(--pos-text)" }}>
+                  {v}
+                </span>
+              </Panel>
+            ))}
+          </div>
+          <div className="grid grid-cols-[1.7fr_1fr] gap-[1em]">
+            <Panel className="flex flex-col p-0">
+              <div className="grid grid-cols-[2fr_0.8fr_1.3fr_0.9fr] gap-[0.6em] border-b border-border px-[1em] py-[0.6em] text-[0.7em] text-fg-muted uppercase">
+                {c.head.map((h, i) => (
+                  <span key={h} className={i ? "text-right" : undefined}>
+                    {h}
+                  </span>
+                ))}
+              </div>
+              {c.rows.map(([name, qty, val, pl], i) => (
+                <div
+                  key={name}
+                  className="grid grid-cols-[2fr_0.8fr_1.3fr_0.9fr] items-center gap-[0.6em] border-b border-border px-[1em] py-[0.65em] text-[0.8em] last:border-b-0"
+                >
+                  <span className="flex items-center gap-[0.5em] text-fg">
+                    <span className="size-[0.6em] shrink-0 rounded-full" style={{ backgroundColor: tint(accent, 100 - i * 22, "var(--overlay)") }} />
+                    {name}
+                  </span>
+                  <span className="text-right font-mono text-fg-muted">{qty}</span>
+                  <span className="text-right font-mono text-fg">{val}</span>
+                  <span className="text-right font-mono" style={{ color: toneOf(pl) }}>
+                    {pl}
+                  </span>
+                </div>
+              ))}
+            </Panel>
+            <Panel className="flex flex-col gap-[0.6em]">
+              <span className="text-[0.75em] text-fg-muted">{c.alloc}</span>
+              <svg viewBox="0 0 100 100" className="m-auto w-[64%]" aria-hidden>
+                <circle cx="50" cy="50" r={r} fill="none" stroke="var(--overlay)" strokeWidth="14" />
+                {fdAlloc.map((p, i) => {
+                  const len = (p / 100) * circ;
+                  return (
+                    <circle
+                      key={i}
+                      cx="50"
+                      cy="50"
+                      r={r}
+                      fill="none"
+                      strokeWidth="14"
+                      stroke={tint(accent, 100 - i * 22, "var(--overlay)")}
+                      strokeDasharray={`${Math.max(len - 1.5, 0)} ${circ}`}
+                      strokeDashoffset={-(fdStarts[i] / 100) * circ}
+                      transform="rotate(-90 50 50)"
+                    />
+                  );
+                })}
+                <text x="50" y="54" textAnchor="middle" className="fill-fg font-mono" style={{ fontSize: 11 }}>
+                  {locale === "tr" ? `%${fdAlloc[0]}` : `${fdAlloc[0]}%`}
+                </text>
+              </svg>
+            </Panel>
+          </div>
+        </div>
+      </Canvas>
+    </BrowserFrame>
+  );
+}

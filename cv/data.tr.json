@@ -1,0 +1,292 @@
+{
+  "lang": "tr",
+  "docTitle": "Furkan Demirbozan — Full Stack Developer — Özgeçmiş",
+  "name": "Furkan Demirbozan",
+  "title": "Full Stack Developer",
+  "photoAlt": "Furkan Demirbozan",
+  "contact": {
+    "location": "İstanbul, Türkiye"
+  },
+  "labels": {
+    "summary": "Özet",
+    "experience": "Deneyim",
+    "skills": "Yetenekler",
+    "projects": "Projeler",
+    "other": "Diğer işler",
+    "education": "Eğitim",
+    "languages": "Diller",
+    "page": "Sayfa",
+    "featured": "Öne çıkan",
+    "contactList": "İletişim bilgileri"
+  },
+  "summary": "İstanbul’da Full Stack Developer’ım. Aralık 2024’ten bu yana Aile Holding’de kurumsal sistemleri birbirine bağlıyorum: BPM iş akışları, ERP ve e-Fatura entegrasyonları, REST API’ler ve kurum içi uygulamalar. İş dışında kendi ürünlerimi uçtan uca geliştirip yayınlıyorum: canlı bir yatırım analitiği platformu, yapay zekâ ile kısa video üreten bir üretim hattı, macOS uygulamaları ve bir Android TV uygulaması. LLM’leri doğrulanmış, şemaya bağlı çıktıyla iş akışlarına yerleştiriyor; veriden arayüze ve sunucuya kadar her katmanı kendim kuruyorum.",
+  "experience": [
+    {
+      "role": "Full Stack Developer",
+      "org": "Aile Holding",
+      "orgNote": "İstanbul",
+      "dates": "Ara 2024 – Günümüz",
+      "points": [
+        "C# (.NET) ve JavaScript ile kurumsal REST API’ler geliştiriyor, holding genelinde sistemler arası veri akışını uçtan uca yönetiyorum.",
+        "BPM platformunda onay adımları, rol tabanlı yönlendirme ve süreç otomasyonu içeren iş akışları kuruyor; platformun yetmediği yerde C# ve JavaScript ile özel servisler yazıyorum.",
+        "BPM ile Netsis ERP arasında çift yönlü, gerçek zamanlı entegrasyonlarla cari, stok, muhasebe ve sipariş verilerini senkron tutuyorum.",
+        "E-Fatura ve e-belge süreçlerini ERP’ye bağlayarak fatura oluşturma, gönderim ve mutabakatı otomatikleştirdim; elle yapılan işi ve hatayı azalttım.",
+        "Masraf ve İK süreçleri (izin, harcama onayı, personel iş akışları) için modüller geliştirdim; fişi yapay zekâ ile okuyup onay akışını başlatan masraf uygulaması bunlardan biri.",
+        "Sistemler arası güvenli bir API entegrasyon katmanı kurdum; SQL Server ve PostgreSQL’de veri bütünlüğü ve performans, JWT ile yetkilendirme üzerinde çalışıyorum.",
+        "Çalışan portalını servis tabanlı bir mimariyle (Next.js, TypeScript, PostgreSQL) yeniden tasarlıyorum."
+      ]
+    },
+    {
+      "role": "Çevre Mühendisi",
+      "org": "Avrasya Çevre Laboratuvarı",
+      "orgNote": "yazılıma geçmeden önce",
+      "dates": "Mar 2023 – Ağu 2023",
+      "compact": true,
+      "points": [
+        "Çevresel analizler, laboratuvar testleri, raporlama ve saha çalışmaları."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Diller",
+      "items": [
+        "C#",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Python",
+        "Swift",
+        "SQL",
+        "HTML / CSS"
+      ]
+    },
+    {
+      "label": "Backend",
+      "items": [
+        ".NET / ASP.NET Core",
+        "Entity Framework Core",
+        "Node.js",
+        "Fastify",
+        "Express",
+        "REST API",
+        "JWT / OAuth",
+        "Mikroservisler",
+        "RabbitMQ",
+        "NATS JetStream",
+        "AutoMapper",
+        "Swagger"
+      ]
+    },
+    {
+      "label": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Radix UI",
+        "TanStack Query",
+        "Vite",
+        "Redux"
+      ]
+    },
+    {
+      "label": "Veritabanı",
+      "items": [
+        "PostgreSQL",
+        "SQL Server",
+        "MongoDB",
+        "Redis",
+        "SQLite",
+        "Drizzle ORM"
+      ]
+    },
+    {
+      "label": "macOS · TV",
+      "items": [
+        "SwiftUI",
+        "AppKit",
+        "Metal",
+        "Core Animation",
+        "Electron",
+        "Android TV (10-foot UI)"
+      ]
+    },
+    {
+      "label": "Entegrasyon · AI",
+      "items": [
+        "BPM iş akışları",
+        "Netsis ERP",
+        "e-Fatura / e-belge",
+        "LLM entegrasyonu (JSON Schema)",
+        "Yedekli model zincirleri",
+        "Yerel modeller (Ollama)",
+        "AI OCR",
+        "FFmpeg"
+      ]
+    },
+    {
+      "label": "DevOps · Araçlar",
+      "items": [
+        "Docker / Compose",
+        "Caddy",
+        "Linux sunucu",
+        "Vercel",
+        "launchd / Cron",
+        "Git / GitHub",
+        "Vitest",
+        "Playwright",
+        "Postman"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Lotlist",
+      "kind": "Yatırım analitiği platformu",
+      "featured": true,
+      "status": "Canlı · giriş gerekli",
+      "link": {
+        "href": "https://lotlist.com.tr",
+        "text": "lotlist.com.tr"
+      },
+      "pitch": "Tek başıma geliştirip kendi sunucumda işlettiğim; BIST ve ABD için hisse analizi, piyasa takvimi, sektör ısı haritaları ve halka arz platformu.",
+      "points": [
+        "30’dan fazla zamanlanmış veri toplayıcı: idempotent, kota sınırlarına uyar; önbellekli API Next.js arayüzünü besler.",
+        "Mum grafik, teknik göstergeler ve yön skoru; yalnız platform verisine erişen, akış hâlinde yanıt veren AI asistanı.",
+        "Backend, canlı trafik kesilmeden Node.js + MongoDB’den .NET 10 + PostgreSQL’e taşındı; gölge karşılaştırmayla doğrulandı."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        ".NET 10",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Fastify",
+        "Docker",
+        "Caddy",
+        "LLM"
+      ]
+    },
+    {
+      "name": "Sinema",
+      "kind": "Medya kataloğu + Android TV uygulaması",
+      "status": "Private · istek üzerine demo",
+      "pitch": "Mac’te web ve masaüstü uygulaması olarak başlayıp ev TV’sinde kumandayla kullanılan Android TV uygulamasına dönüşen katalog.",
+      "points": [
+        "753 bin film, 141 bin dizi, 1,1 milyon bölümlük katalog; arama/sayfalama API’si, Next.js web ve Electron istemcisi.",
+        "Kumanda için 10-foot arayüz: APK ~115 KB, TV arayüzü 13 KB JavaScript, açılışta yalnız 3 istek, agresif önbellek.",
+        "Redis + Docker yerine tek dosyalık SQLite: toplam bellek 2,5 GB’tan ~224 MB’a indi."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "SQLite",
+        "Electron",
+        "Android TV",
+        "launchd"
+      ]
+    },
+    {
+      "name": "Shorts Factory",
+      "kind": "Yapay zekâ destekli video üretim hattı",
+      "status": "Private · istek üzerine demo",
+      "pitch": "Web panelinden yönetilen, konudan altyazılı dikey videoya kadar her adımı yapay zekâ ile yürüten on istasyonlu üretim hattı.",
+      "points": [
+        "Her AI istasyonunda bulut + yerel modellerden yedekli zincir; zincir tükenirse iş ertelenir, biten adımlar önbellekte kalır.",
+        "Çıktılar şema ve kurallarla denetlenir; yapısal hatalar kodda düzeltilir, anlamsal olanlar modele geri gönderilir.",
+        "Mac mini’de servis olarak çalışan worker, sır tutmayan Next.js panel ve sahip onaylı çok platformlu paylaşım."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "Drizzle",
+        "FFmpeg",
+        "LLM orkestrasyonu",
+        "Yerel AI",
+        "OAuth"
+      ]
+    },
+    {
+      "name": "Deskling",
+      "kind": "macOS menü çubuğu uygulaması",
+      "status": "Açık kaynak",
+      "link": {
+        "href": "https://github.com/furkandemirbozan/deskling",
+        "text": "github.com/furkandemirbozan/deskling"
+      },
+      "pitch": "Robot süpürgeden dosya sıkıştıran kara deliğe, düzinelerce küçük aracı oyunbaz masaüstü nesnelerine dönüştüren uygulama.",
+      "points": [
+        "Gerçek pencerelerin üstünde biriken, Metal ile çizilen kar simülasyonu; MacBook çentiğinde dinamik ada.",
+        "Sürükle-bırak görsel/PDF/video sıkıştırma; orijinale dokunmaz, silmek yerine Çöp Kutusu’na taşır, tamamen çevrimdışı.",
+        "Tüm görseller harici dosya olmadan kodla çiziliyor; uygulamaya gömülü kendi kendini doğrulama modları."
+      ],
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "Metal",
+        "Core Animation",
+        "AVFoundation",
+        "PDFKit"
+      ]
+    }
+  ],
+  "other": [
+    {
+      "name": "Masraf Onay",
+      "meta": "Aile Holding · kurum içi",
+      "text": "Fiş fotoğrafını yapay zekâ ile okuyup masraf formunu dolduran, değerleri sunucuda doğrulayan ve onay akışını otomatik başlatan uygulama.",
+      "stack": "Go · React · TypeScript"
+    },
+    {
+      "name": "Kurumsal çalışan portalı",
+      "meta": "Aile Holding · kurum içi",
+      "text": "Haber, duyuru, etkinlik ve çalışan rehberini tek arayüzde toplayan portalın servis tabanlı yeniden tasarımı.",
+      "stack": "Next.js · TypeScript · PostgreSQL"
+    },
+    {
+      "name": "Mac Bakım",
+      "meta": "Private · istek üzerine demo",
+      "text": "Belleği, diski ve yerel yapay zekâ modellerini tek pencerede izleyip güvenle temizleyen macOS uygulaması.",
+      "stack": "Swift · SwiftUI · Swift Charts"
+    },
+    {
+      "name": "Asistan-App",
+      "meta": "Private · istek üzerine demo",
+      "text": "TCK maddelerine dayanarak sade Türkçeyle yanıt veren ve kaynak gösteren deneysel bilgilendirme asistanı (hukuki tavsiye değildir).",
+      "stack": "React · Node.js · LLM · SSE"
+    }
+  ],
+  "education": [
+    {
+      "org": "Anadolu Üniversitesi",
+      "program": "Bilgisayar Programcılığı",
+      "dates": "2023 – devam ediyor"
+    },
+    {
+      "org": "Wissen Akademie · BAU Bright",
+      "program": "Full Stack Programlama (bootcamp)",
+      "dates": "06.02.2024 – 04.08.2024",
+      "note": "ASP.NET Core, EF Core, SQL Server, JWT’li REST API ve React; veri yapıları, OOP ve SOLID."
+    },
+    {
+      "org": "Sakarya Üniversitesi",
+      "program": "Çevre Mühendisliği",
+      "dates": "2016 – 2021"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Türkçe",
+      "level": "Anadil"
+    },
+    {
+      "name": "İngilizce",
+      "level": "B1"
+    }
+  ]
+}

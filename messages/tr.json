@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "description": "Furkan Demirbozan — Full Stack Developer. Ürünler, projeler ve iletişim."
+  },
+  "a11y": {
+    "skipToContent": "İçeriğe geç",
+    "primaryNav": "Ana menü",
+    "home": "Ana sayfa"
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "whatIDo": "Ne yapıyorum",
+    "experience": "Deneyim",
+    "about": "Hakkımda",
+    "contact": "İletişim",
+    "soon": "Yakında"
+  },
+  "sections": {
+    "hero": "Giriş",
+    "featured": "Öne çıkanlar",
+    "projects": "Ürünler ve projeler",
+    "whatIDo": "Ne yapıyorum",
+    "experience": "Deneyim",
+    "about": "Hakkımda",
+    "contact": "İletişim"
+  },
+  "actions": {
+    "viewProjects": "Projeleri gör",
+    "contact": "İletişime geç",
+    "downloadCv": "CV",
+    "inspect": "İncele",
+    "backToProjects": "Projeler",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "share": "Paylaş",
+    "copyLink": "Linki kopyala",
+    "requestDemo": "Demo iste",
+    "live": "Canlı",
+    "source": "GitHub"
+  },
+  "locale": {
+    "label": "Dil",
+    "switchTo": "Switch to English",
+    "tr": "TR",
+    "en": "EN"
+  },
+  "theme": {
+    "toggle": "Temayı değiştir",
+    "dark": "Koyu",
+    "light": "Açık"
+  },
+  "filters": {
+    "all": "Tümü",
+    "web": "Web",
+    "automation": "Otomasyon/AI",
+    "macos": "macOS",
+    "integration": "Entegrasyon"
+  },
+  "status": {
+    "private": "Private · İstek üzerine demo",
+    "open": "Açık kaynak",
+    "live": "Canlı",
+    "anon": "Anonim vaka",
+    "soon": "Yakında"
+  },
+  "shelf": {
+    "soonTitle": "Yakında",
+    "soonBody": "Yeni ürünler bu rafa eklenecek"
+  },
+  "footer": {
+    "rights": "Tüm hakları saklıdır."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "back": "Ana sayfaya dön"
+  },
+  "navGroups": {
+    "explore": "Keşfet",
+    "products": "Ürünler"
+  },
+  "shell": {
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "collapse": "Kenar çubuğunu daralt",
+    "expand": "Kenar çubuğunu genişlet",
+    "share": "Paylaş",
+    "shareTitle": "Bu sayfayı paylaş",
+    "linkCopied": "Link kopyalandı",
+    "menu": "Menü"
+  },
+  "hero": {
+    "avatarAlt": "Furkan Demirbozan'ın profil fotoğrafı",
+    "ctaGroup": "Bağlantılar"
+  },
+  "whatIDo": {
+    "areasLabel": "Yetkinlik alanları",
+    "skillsLabel": "Kullandığım teknolojiler"
+  },
+  "experience": {
+    "bootcamp": "Bootcamp",
+    "current": "Güncel",
+    "dateRange": "{start} – {end}",
+    "work": "İş deneyimi"
+  },
+  "about": {
+    "credits": "Künye",
+    "role": "Rol",
+    "location": "Konum",
+    "now": "Şu an",
+    "studying": "Okuyor",
+    "languages": "Diller"
+  },
+  "contact": {
+    "channels": "İletişim kanalları",
+    "copyEmail": "E-postayı kopyala",
+    "copied": "Kopyalandı",
+    "external": "(yeni sekmede açılır)"
+  }
+}

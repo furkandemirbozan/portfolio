@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- "FD" monogram (T23): lemon #c8f04a on graphite #0c0d0f, glyphs as paths (no font dependency). -->
+  <rect width="64" height="64" rx="14" fill="#0c0d0f"/>
+  <g fill="#c8f04a">
+    <path d="M11 18.5h15.5v5.5H16.5v5.5h8.5v5.5h-8.5v10.5H11z"/>
+    <path fill-rule="evenodd" d="M30 18.5h8.25a13.25 13.25 0 0 1 0 26.5H30zm5.5 5.5v15.5h2.75a7.75 7.75 0 0 0 0-15.5z"/>
+  </g>
+</svg>

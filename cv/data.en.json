@@ -1,0 +1,292 @@
+{
+  "lang": "en",
+  "docTitle": "Furkan Demirbozan — Full Stack Developer — CV",
+  "name": "Furkan Demirbozan",
+  "title": "Full Stack Developer",
+  "photoAlt": "Furkan Demirbozan",
+  "contact": {
+    "location": "Istanbul, Türkiye"
+  },
+  "labels": {
+    "summary": "Summary",
+    "experience": "Experience",
+    "skills": "Skills",
+    "projects": "Projects",
+    "other": "More work",
+    "education": "Education",
+    "languages": "Languages",
+    "page": "Page",
+    "featured": "Featured",
+    "contactList": "Contact details"
+  },
+  "summary": "Full Stack Developer based in Istanbul. Since December 2024 I have been connecting enterprise systems at Aile Holding: BPM workflows, ERP and e-invoicing integrations, REST APIs and internal applications. Outside work I build and ship my own products end to end: a live investment analytics platform, an AI-assisted pipeline that produces short videos, macOS apps and an Android TV app. I put LLMs into workflows with validated, schema-bound output, and I set up every layer myself, from data to interface to server.",
+  "experience": [
+    {
+      "role": "Full Stack Developer",
+      "org": "Aile Holding",
+      "orgNote": "Istanbul",
+      "dates": "Dec 2024 – Present",
+      "points": [
+        "Build enterprise REST APIs in C# (.NET) and JavaScript and own the data flow between systems across the holding end to end.",
+        "Build BPM workflows with approval steps, role-based routing and process automation; write custom C# and JavaScript services where the platform falls short.",
+        "Keep account, stock, accounting and order data in sync through two-way, real-time integrations between the BPM platform and Netsis ERP.",
+        "Connected e-invoicing and e-document processes to the ERP, automating invoice creation, delivery and reconciliation and cutting manual work and errors.",
+        "Built modules for expense and HR processes (leave, spending approval, staff workflows), including an expense app that reads receipts with AI and starts the approval flow.",
+        "Set up a secure API integration layer between systems; work on data integrity and performance on SQL Server and PostgreSQL and on JWT-based authorisation.",
+        "Redesigning the employee portal on a service-based architecture (Next.js, TypeScript, PostgreSQL)."
+      ]
+    },
+    {
+      "role": "Environmental Engineer",
+      "org": "Avrasya Çevre Laboratuvarı",
+      "orgNote": "before moving into software",
+      "dates": "Mar 2023 – Aug 2023",
+      "compact": true,
+      "points": [
+        "Environmental analyses, laboratory testing, reporting and field work."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Languages",
+      "items": [
+        "C#",
+        "TypeScript",
+        "JavaScript",
+        "Go",
+        "Python",
+        "Swift",
+        "SQL",
+        "HTML / CSS"
+      ]
+    },
+    {
+      "label": "Backend",
+      "items": [
+        ".NET / ASP.NET Core",
+        "Entity Framework Core",
+        "Node.js",
+        "Fastify",
+        "Express",
+        "REST API",
+        "JWT / OAuth",
+        "Microservices",
+        "RabbitMQ",
+        "NATS JetStream",
+        "AutoMapper",
+        "Swagger"
+      ]
+    },
+    {
+      "label": "Frontend",
+      "items": [
+        "React",
+        "Next.js",
+        "Tailwind CSS",
+        "Radix UI",
+        "TanStack Query",
+        "Vite",
+        "Redux"
+      ]
+    },
+    {
+      "label": "Databases",
+      "items": [
+        "PostgreSQL",
+        "SQL Server",
+        "MongoDB",
+        "Redis",
+        "SQLite",
+        "Drizzle ORM"
+      ]
+    },
+    {
+      "label": "macOS · TV",
+      "items": [
+        "SwiftUI",
+        "AppKit",
+        "Metal",
+        "Core Animation",
+        "Electron",
+        "Android TV (10-foot UI)"
+      ]
+    },
+    {
+      "label": "Integration · AI",
+      "items": [
+        "BPM workflows",
+        "Netsis ERP",
+        "e-invoicing / e-documents",
+        "LLM integration (JSON Schema)",
+        "Model fallback chains",
+        "Local models (Ollama)",
+        "AI OCR",
+        "FFmpeg"
+      ]
+    },
+    {
+      "label": "DevOps · Tools",
+      "items": [
+        "Docker / Compose",
+        "Caddy",
+        "Linux server",
+        "Vercel",
+        "launchd / Cron",
+        "Git / GitHub",
+        "Vitest",
+        "Playwright",
+        "Postman"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Lotlist",
+      "kind": "Investment analytics platform",
+      "featured": true,
+      "status": "Live · login required",
+      "link": {
+        "href": "https://lotlist.com.tr",
+        "text": "lotlist.com.tr"
+      },
+      "pitch": "Built solo and run on my own server: stock analysis, a market calendar, sector heatmaps and IPOs for Borsa Istanbul and US markets.",
+      "points": [
+        "30+ scheduled data collectors — idempotent and quota-aware — feeding the Next.js front end through a cached API.",
+        "Candlestick charts, technical indicators and a direction score; a streaming AI assistant limited to platform data.",
+        "Backend migrated from Node.js + MongoDB to .NET 10 + PostgreSQL without downtime, verified by shadow comparison."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        ".NET 10",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Fastify",
+        "Docker",
+        "Caddy",
+        "LLM"
+      ]
+    },
+    {
+      "name": "Sinema",
+      "kind": "Media catalogue + Android TV app",
+      "status": "Private · demo on request",
+      "pitch": "A personal movie and series catalogue that grew from a web and desktop app on the Mac into a remote-driven Android TV app.",
+      "points": [
+        "A catalogue of 753k movies, 141k series and 1.1M episodes; search/paging API, Next.js web and Electron desktop clients.",
+        "10-foot UI for the remote: APK ~115 KB, 13 KB of TV JavaScript, only 3 requests on launch, aggressive caching.",
+        "Single-file SQLite instead of Redis + Docker: total memory down from 2.5 GB to ~224 MB."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "SQLite",
+        "Electron",
+        "Android TV",
+        "launchd"
+      ]
+    },
+    {
+      "name": "Shorts Factory",
+      "kind": "AI-assisted video production pipeline",
+      "status": "Private · demo on request",
+      "pitch": "A ten-station pipeline, controlled from a web panel, that takes each video from topic to a captioned vertical short with AI.",
+      "points": [
+        "Every AI station has a fallback chain of cloud and local models; if it runs out, the job is deferred and finished steps stay cached.",
+        "Outputs are checked against schemas and rules; structural errors are fixed in code, semantic ones go back to the model.",
+        "A worker running as a service on a Mac mini, a Next.js panel that holds no secrets, owner-approved multi-platform publishing."
+      ],
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "PostgreSQL",
+        "Drizzle",
+        "FFmpeg",
+        "LLM orchestration",
+        "Local AI",
+        "OAuth"
+      ]
+    },
+    {
+      "name": "Deskling",
+      "kind": "macOS menu-bar app",
+      "status": "Open source",
+      "link": {
+        "href": "https://github.com/furkandemirbozan/deskling",
+        "text": "github.com/furkandemirbozan/deskling"
+      },
+      "pitch": "From a robot vacuum that tidies screenshots to a black hole that compresses files: dozens of small tools as playful desktop objects.",
+      "points": [
+        "A Metal-rendered snow simulation that piles up on real windows; a Dynamic Island in the MacBook notch.",
+        "Drag-and-drop image/PDF/video compression; never touches originals, moves to Trash instead of deleting, fully offline.",
+        "Every visual is drawn in code with no external image files; built-in self-check modes."
+      ],
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "Metal",
+        "Core Animation",
+        "AVFoundation",
+        "PDFKit"
+      ]
+    }
+  ],
+  "other": [
+    {
+      "name": "Expense Approval",
+      "meta": "Aile Holding · internal",
+      "text": "Reads receipt photos with AI, fills in the expense form, validates values on the server and starts the approval flow automatically.",
+      "stack": "Go · React · TypeScript"
+    },
+    {
+      "name": "Employee portal",
+      "meta": "Aile Holding · internal",
+      "text": "A service-based redesign of the corporate portal that brings news, announcements, events and the employee directory into one interface.",
+      "stack": "Next.js · TypeScript · PostgreSQL"
+    },
+    {
+      "name": "Mac Bakım",
+      "meta": "Private · demo on request",
+      "text": "A macOS app that monitors memory, disk and local AI models in one window and cleans up safely.",
+      "stack": "Swift · SwiftUI · Swift Charts"
+    },
+    {
+      "name": "Asistan-App",
+      "meta": "Private · demo on request",
+      "text": "An experimental assistant that answers in plain Turkish from Turkish Penal Code articles, with citations (not legal advice).",
+      "stack": "React · Node.js · LLM · SSE"
+    }
+  ],
+  "education": [
+    {
+      "org": "Anadolu University",
+      "program": "Computer Programming",
+      "dates": "2023 – ongoing"
+    },
+    {
+      "org": "Wissen Akademie · BAU Bright",
+      "program": "Full Stack Programming (bootcamp)",
+      "dates": "06.02.2024 – 04.08.2024",
+      "note": "ASP.NET Core, EF Core, SQL Server, REST APIs with JWT and React; data structures, OOP and SOLID."
+    },
+    {
+      "org": "Sakarya University",
+      "program": "Environmental Engineering",
+      "dates": "2016 – 2021"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Turkish",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "B1"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "description": "Furkan Demirbozan — Full Stack Developer. Products, projects and contact."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "primaryNav": "Main menu",
+    "home": "Home"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "whatIDo": "What I do",
+    "experience": "Experience",
+    "about": "About",
+    "contact": "Contact",
+    "soon": "Coming soon"
+  },
+  "sections": {
+    "hero": "Intro",
+    "featured": "Featured",
+    "projects": "Products and projects",
+    "whatIDo": "What I do",
+    "experience": "Experience",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "actions": {
+    "viewProjects": "View projects",
+    "contact": "Get in touch",
+    "downloadCv": "CV",
+    "inspect": "Explore",
+    "backToProjects": "Projects",
+    "previous": "Previous",
+    "next": "Next",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "requestDemo": "Request a demo",
+    "live": "Live",
+    "source": "GitHub"
+  },
+  "locale": {
+    "label": "Language",
+    "switchTo": "Türkçe sürüme geç",
+    "tr": "TR",
+    "en": "EN"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "filters": {
+    "all": "All",
+    "web": "Web",
+    "automation": "Automation/AI",
+    "macos": "macOS",
+    "integration": "Integration"
+  },
+  "status": {
+    "private": "Private · Demo on request",
+    "open": "Open source",
+    "live": "Live",
+    "anon": "Anonymous case",
+    "soon": "Coming soon"
+  },
+  "shelf": {
+    "soonTitle": "Coming soon",
+    "soonBody": "New products will land on this shelf"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "navGroups": {
+    "explore": "Explore",
+    "products": "Products"
+  },
+  "shell": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "share": "Share",
+    "shareTitle": "Share this page",
+    "linkCopied": "Link copied",
+    "menu": "Menu"
+  },
+  "hero": {
+    "avatarAlt": "Profile photo of Furkan Demirbozan",
+    "ctaGroup": "Links"
+  },
+  "whatIDo": {
+    "areasLabel": "Capability areas",
+    "skillsLabel": "Technologies I use"
+  },
+  "experience": {
+    "bootcamp": "Bootcamp",
+    "current": "Current",
+    "dateRange": "{start} – {end}",
+    "work": "Work"
+  },
+  "about": {
+    "credits": "Credits",
+    "role": "Role",
+    "location": "Location",
+    "now": "Now",
+    "studying": "Studying",
+    "languages": "Languages"
+  },
+  "contact": {
+    "channels": "Contact channels",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "external": "(opens in a new tab)"
+  }
+}

@@ -359,7 +359,7 @@ function Gallery({ project, lang, s }: { project: Project; lang: Locale; s: Stri
                   <a
                     href={img.src}
                     target="_blank"
-                    rel="noopener"
+                    rel="noopener noreferrer"
                     aria-label={`${img.alt[lang]} — ${s.openImage} ${s.external}`}
                     className="block overflow-hidden rounded-card border border-border bg-elevated transition-colors duration-200 ease-hover hover:border-border-strong"
                   >
@@ -407,7 +407,7 @@ function Links({
         </h2>
         <div className="flex flex-wrap items-center gap-3">
           {project.links.live ? (
-            <a href={project.links.live} target="_blank" rel="noopener" className={buttonClasses({ variant: "primary" })}>
+            <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "primary" })}>
               {st.labels.live}
               <span className="sr-only"> {s.external}</span>
               <ArrowUpRight aria-hidden />
@@ -418,7 +418,7 @@ function Links({
             <a
               href={project.links.repo}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className={buttonClasses({ variant: primaryTaken ? "secondary" : "primary" })}
             >
               GitHub

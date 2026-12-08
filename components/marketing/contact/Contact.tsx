@@ -71,7 +71,7 @@ export async function Contact() {
             <a
               href={`/cv/${cvFile}`}
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               type="application/pdf"
               className="group inline-flex min-w-0 items-center gap-1 hover:text-accent-text"
             >

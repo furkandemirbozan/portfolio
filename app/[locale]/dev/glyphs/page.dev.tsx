@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Glyph test", robots: { index: false 
 
 const SAMPLE = "Işığın ğüşıöç İĞŞÜÖÇ";
 
-/** DEV ONLY (404 in production): Turkish glyph check for Geist / Geist Mono (05 §3, 05b §2). */
+/** DEV ONLY: built only by `next dev` (page.dev.tsx, see pageExtensions in next.config.ts); the notFound() gate is defence in depth. Turkish glyph check for Geist / Geist Mono (05 §3, 05b §2). */
 export default function GlyphTestPage() {
   if (process.env.NODE_ENV === "production") notFound();
 

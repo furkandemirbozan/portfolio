@@ -80,7 +80,7 @@ export async function Hero() {
         <a
           href={`/cv/furkan-demirbozan-cv-${locale}.pdf`}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           type="application/pdf"
           className={buttonClasses({ variant: "ghost" })}
         >

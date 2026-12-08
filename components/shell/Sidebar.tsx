@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { brand } from "@/config/brand";
 import { Link } from "@/i18n/navigation";
@@ -26,7 +27,10 @@ export function Sidebar({
       </div>
 
       <nav aria-label={navLabel} className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
-        <NavLinks groups={groups} />
+        {/* Pathname-dependent: streams in for products added at runtime (not prerendered). */}
+        <Suspense fallback={null}>
+          <NavLinks groups={groups} />
+        </Suspense>
       </nav>
 
       <div className="flex shrink-0 flex-col gap-2 border-t border-border p-3">

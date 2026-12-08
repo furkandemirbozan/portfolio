@@ -42,7 +42,8 @@ function Mockup({ project, locale, compact }: { project: Project; locale: Locale
     case "asistan-app":
       return <AssistantScreen accent={accent} locale={locale} />;
     default:
-      return null;
+      // Owner-added products without a screenshot: the generic brand-free mockup.
+      return <PortalScreen accent={accent} />;
   }
 }
 

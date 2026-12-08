@@ -89,7 +89,9 @@
     "share": "Paylaş",
     "shareTitle": "Bu sayfayı paylaş",
     "linkCopied": "Link kopyalandı",
-    "menu": "Menü"
+    "menu": "Menü",
+    "newProduct": "Yeni ürün",
+    "editProduct": "Ürünü düzenle"
   },
   "hero": {
     "avatarAlt": "Furkan Demirbozan'ın profil fotoğrafı",

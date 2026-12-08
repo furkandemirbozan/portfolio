@@ -23,6 +23,8 @@ const defaultPageExtensions = ["tsx", "ts", "jsx", "js"];
 export default function config(phase: string): NextConfig {
   const nextConfig: NextConfig = {
     cacheComponents: true,
+    // Owner-uploaded product images live in Vercel Blob (public store).
+    images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
     partialPrefetching: true,
     // `page.dev.tsx` routes (e.g. /dev/glyphs) exist only under `next dev`; production builds skip them.
     pageExtensions:

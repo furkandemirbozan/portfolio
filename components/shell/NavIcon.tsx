@@ -4,7 +4,6 @@ import {
   House,
   LayoutGrid,
   Mail,
-  Plus,
   Sparkles,
   UserRound,
   type LucideIcon,
@@ -19,7 +18,6 @@ const icons: Record<NavIconName, LucideIcon> = {
   about: UserRound,
   contact: Mail,
   product: Box,
-  soon: Plus,
 };
 
 export function NavIcon({ name, className }: { name: NavIconName; className?: string }) {

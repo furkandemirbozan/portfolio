@@ -12,6 +12,7 @@ import {
   projectStatus,
   projectStrings,
 } from "@/components/marketing/projects";
+import { ProductAdminButtons } from "@/components/admin/ProductAdminButtons";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -32,8 +33,8 @@ import {
 import { cn, tone } from "@/lib/utils";
 import { ogLocale, pageAlternates } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return getProjectSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getProjectSlugs()).map((slug) => ({ slug }));
 }
 
 async function resolveLang(): Promise<Locale> {
@@ -45,7 +46,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return {};
   const lang = await resolveLang();
   const description = project.i18n[lang].pitch;
@@ -88,14 +89,14 @@ type Strings = (typeof projectStrings)["tr"];
 
 async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) notFound();
 
   const lang = await resolveLang();
   const s = projectStrings[lang];
   const copy = project.i18n[lang];
   const st = projectStatus(project, lang);
-  const adjacent = getAdjacentProjects(slug);
+  const adjacent = await getAdjacentProjects(slug);
   const attributionKey = attributionBySlug[slug];
   const attribution = attributionKey ? s[attributionKey] : null;
   // The attribution line is shown once, as a notice — not as a "highlight".
@@ -105,17 +106,17 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   const headerNotice = project.notice && !project.links.live ? project.notice[lang] : null;
   const hasGallery = project.images.length > 1;
   // Product family (T41): a child links up to its parent, a parent lists its children.
-  const parent = getParentProject(project);
+  const parent = await getParentProject(project);
   const familyRoot = parent ?? project;
-  const family = parent ? [parent] : getChildProjects(project.slug);
+  const family = parent ? [parent] : await getChildProjects(project.slug);
   const familyTitle = s.family.replace("{name}", projectTitle(familyRoot, lang));
 
   const sections: { id: string; label: string }[] = [
     { id: "overview", label: s.overview },
-    { id: "problem", label: s.problem },
-    { id: "solution", label: s.solution },
+    ...(copy.problem ? [{ id: "problem", label: s.problem }] : []),
+    ...(copy.solution ? [{ id: "solution", label: s.solution }] : []),
     { id: "tech", label: s.tech },
-    { id: "highlights", label: s.highlights },
+    ...(highlights.length ? [{ id: "highlights", label: s.highlights }] : []),
     ...(family.length ? [{ id: "family", label: familyTitle }] : []),
     ...(hasGallery ? [{ id: "gallery", label: s.gallery }] : []),
     ...(hasLinks ? [{ id: "links", label: s.links }] : []),
@@ -175,6 +176,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
           {projectTitle(project, lang)}
         </h1>
         <p className="text-lead mt-4 max-w-text text-fg-muted">{copy.pitch}</p>
+        <ProductAdminButtons slug={project.slug} />
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
           {st.isLive ? <Badge status="live">{st.labels.live}</Badge> : null}
@@ -230,12 +232,16 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
           <Block id="overview" title={s.overview}>
             <p className="text-lead text-fg-muted">{copy.summary}</p>
           </Block>
-          <Block id="problem" title={s.problem}>
-            <p className="text-lead text-fg-muted">{copy.problem}</p>
-          </Block>
-          <Block id="solution" title={s.solution}>
-            <p className="text-lead text-fg-muted">{copy.solution}</p>
-          </Block>
+          {copy.problem ? (
+            <Block id="problem" title={s.problem}>
+              <p className="text-lead text-fg-muted">{copy.problem}</p>
+            </Block>
+          ) : null}
+          {copy.solution ? (
+            <Block id="solution" title={s.solution}>
+              <p className="text-lead text-fg-muted">{copy.solution}</p>
+            </Block>
+          ) : null}
           <Block id="tech" title={s.tech}>
             <ul className="flex flex-wrap gap-2">
               {project.stack.map((t) => (
@@ -245,20 +251,22 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
               ))}
             </ul>
           </Block>
-          <Block id="highlights" title={s.highlights}>
-            <ul className="flex flex-col gap-3">
-              {highlights.map((h) => (
-                <li key={h} className="relative pl-5 text-[15px] leading-relaxed text-pretty text-fg-muted">
-                  <span
-                    aria-hidden
-                    className="tone-dot absolute top-[0.62em] left-0 size-1.5 rounded-full"
-                    style={tone(project.accent)}
-                  />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </Block>
+          {highlights.length ? (
+            <Block id="highlights" title={s.highlights}>
+              <ul className="flex flex-col gap-3">
+                {highlights.map((h) => (
+                  <li key={h} className="relative pl-5 text-[15px] leading-relaxed text-pretty text-fg-muted">
+                    <span
+                      aria-hidden
+                      className="tone-dot absolute top-[0.62em] left-0 size-1.5 rounded-full"
+                      style={tone(project.accent)}
+                    />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          ) : null}
           {family.length ? (
             <Block id="family" title={familyTitle}>
               <ul className="flex flex-col gap-3">

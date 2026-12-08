@@ -5,8 +5,8 @@ import { absoluteUrl } from "@/lib/seo";
 
 // Home + every project, each in tr (no prefix) and en (/en), with hreflang alternates.
 // No lastModified: `new Date()` would make the route dynamic under Cache Components.
-export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["/", ...getProjectSlugs().map((slug) => `/projects/${slug}`)];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const paths = ["/", ...(await getProjectSlugs()).map((slug) => `/projects/${slug}`)];
   return paths.flatMap((path) => {
     const languages = Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(path, l)]));
     return routing.locales.map((locale) => ({

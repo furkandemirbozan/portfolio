@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { ProductAdminHost } from "@/components/admin/ProductAdminHost";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { MobileBottomNav } from "./MobileBottomNav";
@@ -21,6 +22,7 @@ export async function AppFrame({ children }: { children: ReactNode }) {
   return (
     <>
       <SkipLink />
+      <ProductAdminHost />
       <div className="flex min-h-svh">
         <Sidebar groups={groups} homeLabel={t("home")} navLabel={t("primaryNav")} />
         <div className="flex min-w-0 flex-1 flex-col">
@@ -35,7 +37,9 @@ export async function AppFrame({ children }: { children: ReactNode }) {
           </main>
         </div>
       </div>
-      <MobileBottomNav items={mobileItems} label={t("primaryNav")} />
+      <Suspense fallback={null}>
+        <MobileBottomNav items={mobileItems} label={t("primaryNav")} />
+      </Suspense>
     </>
   );
 }

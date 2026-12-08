@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Link } from "@/i18n/navigation";
 import { AccountSlot } from "./AccountSlot";
@@ -24,7 +25,9 @@ export function Header({ groups, homeLabel }: { groups: ShellNavGroup[]; homeLab
         </Link>
       </div>
       <div className="ml-auto flex items-center gap-1 lg:gap-1.5">
-        <LocaleSwitcher />
+        <Suspense fallback={null}>
+          <LocaleSwitcher />
+        </Suspense>
         <ThemeToggle />
         <ShareButton />
         <AccountSlot />

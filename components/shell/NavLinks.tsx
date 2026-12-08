@@ -1,5 +1,8 @@
 "use client";
 
+import { Pencil, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { openProductAdmin } from "@/components/admin/events";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn, tone } from "@/lib/utils";
 import { NavIcon } from "./NavIcon";
@@ -29,6 +32,7 @@ export function NavLinks({
 }) {
   const pathname = usePathname();
   const section = useActiveSection();
+  const t = useTranslations("shell");
 
   return (
     <div className="flex flex-col gap-5">
@@ -84,7 +88,8 @@ export function NavLinks({
                 item.disabled && "cursor-default border border-dashed border-border-strong text-fg-muted hover:bg-transparent hover:text-fg-muted",
               );
               return (
-                <li key={item.id}>
+                <li key={item.id} className="group/row relative">
+                  {item.slug ? <EditPencil slug={item.slug} label={`${t("editProduct")}: ${item.label}`} /> : null}
                   {item.disabled ? (
                     <span className={cls} title={item.label} aria-disabled="true">
                       {inner}
@@ -103,6 +108,26 @@ export function NavLinks({
                 </li>
               );
             })}
+            {group.id === "products" ? (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    openProductAdmin({ mode: "create" });
+                    onNavigate?.();
+                  }}
+                  title={t("newProduct")}
+                  className="flex h-11 w-full items-center gap-3 rounded-control border border-dashed border-border-strong px-3 text-[13px] font-medium text-fg-muted transition-[background-color,color] duration-200 ease-hover hover:bg-overlay hover:text-fg lg:h-9"
+                >
+                  <span className="grid size-5 shrink-0 place-items-center">
+                    <Plus aria-hidden className="size-[18px]" strokeWidth={1.75} />
+                  </span>
+                  <span data-sidebar-label className="truncate">
+                    {t("newProduct")}
+                  </span>
+                </button>
+              </li>
+            ) : null}
           </ul>
         </div>
       ))}
@@ -131,8 +156,10 @@ function ChildLink({
   active: boolean;
   onNavigate?: () => void;
 }) {
+  const t = useTranslations("shell");
   return (
-    <li data-nav-child className="relative">
+    <li data-nav-child className="group/row relative">
+      {item.slug ? <EditPencil slug={item.slug} label={`${t("editProduct")}: ${item.label}`} /> : null}
       <span
         aria-hidden
         className="pointer-events-none absolute -top-2 left-[21px] h-[calc(50%+0.5rem)] w-2.5 rounded-bl-[6px] border-b border-l border-border-strong"
@@ -157,5 +184,21 @@ function ChildLink({
         <span className="truncate">{item.label}</span>
       </Link>
     </li>
+  );
+}
+
+/** Small edit pencil next to a product row: hover/focus on desktop, always visible in the drawer. */
+function EditPencil({ slug, label }: { slug: string; label: string }) {
+  return (
+    <button
+      type="button"
+      data-sidebar-label
+      aria-label={label}
+      title={label}
+      onClick={() => openProductAdmin({ mode: "edit", slug })}
+      className="absolute top-1/2 right-1 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-control text-fg-muted hover:bg-overlay hover:text-fg focus-visible:opacity-100 lg:size-7 lg:opacity-0 lg:group-hover/row:opacity-100"
+    >
+      <Pencil aria-hidden className="size-3.5" />
+    </button>
   );
 }

@@ -89,7 +89,9 @@
     "share": "Share",
     "shareTitle": "Share this page",
     "linkCopied": "Link copied",
-    "menu": "Menu"
+    "menu": "Menu",
+    "newProduct": "New product",
+    "editProduct": "Edit product"
   },
   "hero": {
     "avatarAlt": "Profile photo of Furkan Demirbozan",

@@ -1,7 +1,8 @@
 // Typed accessors over content/ (written by the content agent — do not edit content/ from here).
 // Sections and pages read data ONLY through this module so the source can move later
 // (CMS, packages/content) without touching components.
-import { projects, type Project } from "@/content/projects";
+import type { Project } from "@/content/projects";
+import { getAllProducts } from "@/lib/products/store";
 import { site } from "@/content/site";
 import { experience, education, timelineLabels } from "@/content/experience";
 import { skillGroups, skillNameEn } from "@/content/skills";
@@ -14,30 +15,30 @@ export { isTodo } from "@/content/types";
 const byOrder = (a: Project, b: Project) => a.order - b.order;
 
 /** All projects, ordered by `order` (importance, not alphabetical). */
-export function getProjects(): Project[] {
-  return [...projects].sort(byOrder);
+export async function getProjects(): Promise<Project[]> {
+  return [...(await getAllProducts())].sort(byOrder);
 }
 
 /** Featured projects (hero shelf / featured section), ordered. */
-export function getFeatured(): Project[] {
-  return getProjects().filter((p) => p.featured);
+export async function getFeatured(): Promise<Project[]> {
+  return (await getProjects()).filter((p) => p.featured);
 }
 
 /**
  * Non-featured, top-level projects, ordered. Children (`parent` set, T41) are not listed on
  * their own — they appear under their parent (sidebar, parent card, parent detail page).
  */
-export function getOtherProjects(): Project[] {
-  return getProjects().filter((p) => !p.featured && !p.parent);
+export async function getOtherProjects(): Promise<Project[]> {
+  return (await getProjects()).filter((p) => !p.featured && !p.parent);
 }
 
 /** Products that belong to `slug` (its family), ordered. */
-export function getChildProjects(slug: string): Project[] {
-  return getProjects().filter((p) => p.parent === slug);
+export async function getChildProjects(slug: string): Promise<Project[]> {
+  return (await getProjects()).filter((p) => p.parent === slug);
 }
 
 /** The parent product of a child project, if any. */
-export function getParentProject(p: Project): Project | undefined {
+export async function getParentProject(p: Project): Promise<Project | undefined> {
   return p.parent ? getProject(p.parent) : undefined;
 }
 
@@ -46,12 +47,12 @@ export function projectTitle(p: Project, locale: Locale): string {
   return locale === "en" ? (p.titleEn ?? p.title) : p.title;
 }
 
-export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+export async function getProject(slug: string): Promise<Project | undefined> {
+  return (await getAllProducts()).find((p) => p.slug === slug);
 }
 
-export function getProjectSlugs(): string[] {
-  return getProjects().map((p) => p.slug);
+export async function getProjectSlugs(): Promise<string[]> {
+  return (await getProjects()).map((p) => p.slug);
 }
 
 /**
@@ -61,8 +62,8 @@ export function getProjectSlugs(): string[] {
  * With exactly 2 projects prev === next → only `next` is returned (no duplicate card);
  * with 1 project there is nothing to link to.
  */
-export function getAdjacentProjects(slug: string): { prev: Project | null; next: Project } | null {
-  const list = getProjects();
+export async function getAdjacentProjects(slug: string): Promise<{ prev: Project | null; next: Project } | null> {
+  const list = await getProjects();
   const i = list.findIndex((p) => p.slug === slug);
   if (i === -1 || list.length < 2) return null;
   const next = list[(i + 1) % list.length];

@@ -2,7 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { buttonClasses } from "@/components/ui/Button";
 import { NavLinks } from "./NavLinks";
@@ -49,7 +49,9 @@ export function MobileMenu({ groups }: { groups: ShellNavGroup[] }) {
             </button>
           </div>
           <nav className="flex-1 overflow-y-auto overscroll-contain px-3 py-3">
-            <NavLinks groups={groups} onNavigate={close} />
+            <Suspense fallback={null}>
+              <NavLinks groups={groups} onNavigate={close} />
+            </Suspense>
           </nav>
         </div>
       </dialog>

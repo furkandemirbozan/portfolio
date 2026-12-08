@@ -36,3 +36,12 @@
 - Mobilde dokunma hedefleri ≥ 44px; erişilebilir ad görünen metni içerir.
 - Tarayıcı durum çubuğu rengi sitenin temasını izler; `viewport-fit=cover` ile güvenli alanlar hesaplanır.
 - Hedef: Lighthouse Performance ≥ 90, Accessibility ≥ 95, CLS ≈ 0 (yayında tüm skorlar 99–100).
+
+## Ürün yönetimi
+- Kenar çubuğu "Ürünler" grubundaki **+ Yeni ürün** düğmesi, satır üstündeki kalem ve ürün sayfasındaki **Düzenle / Kaldır** aynı `<dialog>` formunu açar (kod ilk tıklamada tembel yüklenir; ana sayfa paketi etkilenmez).
+- Veri: Vercel Blob'da tek `products.json` (tam ürün dizisi) + yüklenen görseller. Blob yoksa `content/projects.ts` tohum olarak kullanılır; ilk kayıt tüm diziyi yazar. Okuma `products` etiketli `use cache` ile yapılır, her kayıt/silmede etiket geçersiz kılınır ve `router.refresh()` çağrılır.
+- Yetki: `app/api/admin/products/*` ve `app/api/admin/upload` her istekte `x-admin-password` başlığını **yalnız sunucuda** `ADMIN_PASSWORD` ile (SHA-256 + `timingSafeEqual`) karşılaştırır. Yanlış parola 500 ms gecikir; IP başına 15 dakikada 10 hata → 429. `ADMIN_PASSWORD` yoksa tüm yazma işlemleri reddedilir. Parola istemcide yalnız açık diyaloğun React state'inde durur.
+- Ortam değişkenleri (**yalnız Vercel ortamında**, repo public): `ADMIN_PASSWORD`, `BLOB_READ_WRITE_TOKEN` (Blob deposu projeye bağlanınca otomatik gelir). Repoda parola değeri bulunmaz; `.env.example` boş şablon içerir.
+- Kurallar: slug `^[a-z0-9]+(-[a-z0-9]+)*$`, benzersiz, rezerve değil ve düzenlemede değişmez; `parent` var olan, kendisi olmayan, tek seviyeli bir ana ürün olmalı. **Alt ürünü olan ürün silinemez** (409): önce alt ürünler silinir veya taşınır. Alt ürünler `featured` olamaz. Yan menüde öne çıkan ürünler ve alt ürünü olan ürünler listelenir; diğerleri ana sayfa ızgarasındadır.
+- Yerel test: Blob token yokken yazmalar `.data/products.json` (gitignored) dosyasına gider — `next dev` ile ya da `LOCAL_PRODUCTS_FILE=1` ile.
+- Dikkat: Sonradan eklenen sayfalar prerender edilmez, istekte üretilir; silinen ürün sayfası "bulunamadı" içeriğiyle 200 döner (akış başladıktan sonra durum kodu değişmez).

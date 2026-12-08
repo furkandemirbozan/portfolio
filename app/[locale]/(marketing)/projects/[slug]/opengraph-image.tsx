@@ -13,8 +13,9 @@ export const contentType = "image/png";
 
 // Emit locale × slug so every card is prerendered at build time. With slug only, the route
 // rendered on request and the font readFile tripped Cache Components' uncached-IO check (500 on cold start).
-export function generateStaticParams() {
-  return routing.locales.flatMap((locale) => getProjectSlugs().map((slug) => ({ locale, slug })));
+export async function generateStaticParams() {
+  const slugs = await getProjectSlugs();
+  return routing.locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
 export default async function Image({
@@ -24,7 +25,7 @@ export default async function Image({
 }) {
   const { locale: raw, slug } = await params;
   const locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) notFound();
   return renderOgCard({
     eyebrow: project.category[locale].toLocaleUpperCase(locale),

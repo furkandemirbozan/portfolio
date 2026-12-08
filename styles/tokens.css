@@ -456,11 +456,9 @@ html.m-enter:not([data-hero-seen]) [data-enter] .enter-media {
 }
 [data-moment="pinned-chapters"].is-live .pc-step {
   border-left-color: var(--border);
-  transition: border-color 300ms ease;
 }
 [data-moment="pinned-chapters"].is-live .pc-step-title {
   color: var(--fg-muted);
-  transition: color 300ms ease;
 }
 [data-moment="pinned-chapters"].is-live .pc-step-body {
   grid-template-rows: 0fr;

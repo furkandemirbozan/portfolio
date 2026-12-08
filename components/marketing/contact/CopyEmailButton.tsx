@@ -34,19 +34,19 @@ export function CopyEmailButton({
     timer.current = window.setTimeout(() => setCopied(false), 1800);
   }
 
-  const fade = "col-start-1 row-start-1 flex items-center gap-1.5 transition-opacity duration-150 ease-hover";
+  const fade = "col-start-1 row-start-1 flex items-center gap-1.5 transition-[opacity,visibility] duration-150 ease-hover";
 
   return (
     <button
       type="button"
       onClick={copy}
-      className="pressable grid h-11 shrink-0 place-items-center rounded-control bg-accent-soft px-4 text-[14px] font-semibold text-accent-text hover:bg-[color-mix(in_oklab,var(--accent-text)_16%,transparent)]"
+      className="pressable grid h-11 shrink-0 place-items-center rounded-control [transition-property:transform] bg-accent-soft px-4 text-[14px] font-semibold text-accent-text hover:bg-[color-mix(in_oklab,var(--accent-text)_16%,transparent)]"
     >
-      <span aria-hidden={copied} className={cn(fade, copied && "opacity-0")}>
+      <span aria-hidden={copied} className={cn(fade, copied && "invisible opacity-0")}>
         <Copy aria-hidden className="size-3.5" />
         {label}
       </span>
-      <span aria-hidden={!copied} className={cn(fade, "text-accent-text", !copied && "opacity-0")}>
+      <span aria-hidden={!copied} className={cn(fade, "text-accent-text", !copied && "invisible opacity-0")}>
         <Check aria-hidden className="size-3.5" />
         {copiedLabel}
       </span>

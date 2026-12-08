@@ -50,7 +50,7 @@ function Head({ project, index, locale }: { project: Project; index: number; loc
         <span aria-hidden className="tone-dot size-1.5" style={tone(project.accent)} />
         <span className="text-meta">{project.category[locale]}</span>
       </p>
-      <h3 className="text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-medium tracking-[-0.03em]">
+      <h3 className="text-h3">
         <Link href={`/projects/${project.slug}`} className="hover:text-accent-text">
           {projectTitle(project, locale)}
         </Link>

@@ -35,7 +35,7 @@ export async function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="section">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <h2 id="about-title" className="text-h2">
             {t(site.about.heading, locale)}
           </h2>
@@ -51,18 +51,18 @@ export async function About() {
           </div>
         </div>
 
-        <aside aria-labelledby="about-credits" className="lg:col-span-4 lg:col-start-9 lg:pt-3">
-          <span className="block size-28 overflow-hidden rounded-full bg-overlay">
+        <aside aria-labelledby="about-credits" className="lg:col-span-6 lg:col-start-7">
+          <span className="block aspect-square w-full max-w-[200px] overflow-hidden rounded-frame bg-overlay">
             <Image
               src={brand.avatar}
               alt={th("avatarAlt")}
-              width={112}
-              height={112}
-              sizes="112px"
+              width={200}
+              height={200}
+              sizes="200px"
               className="size-full scale-[1.06] object-cover"
             />
           </span>
-          <h3 id="about-credits" className="text-meta mt-8 text-fg-muted">
+          <h3 id="about-credits" className="text-h3 mt-8">
             {ta("credits")}
           </h3>
           <dl className="mt-3">

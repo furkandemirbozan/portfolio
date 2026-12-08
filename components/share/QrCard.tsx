@@ -16,7 +16,7 @@ import { shareStrings } from "./strings";
 export function QrCard({ className }: { className?: string }) {
   const s = shareStrings(useLocale());
   const display = siteUrl.replace(/^https?:\/\//, "");
-  const dl = buttonClasses({ variant: "secondary", size: "sm", className: "text-fg-muted hover:text-fg" });
+  const dl = buttonClasses({ variant: "secondary", size: "sm" });
 
   return (
     <div className={cn("card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5", className)}>

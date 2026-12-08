@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, FileText, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { buttonClasses } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
@@ -21,7 +21,15 @@ export function SiteMenu({ groups }: { groups: ShellNavGroup[] }) {
   const cvLabel = useTranslations("actions")("downloadCv");
   const locale = useLocale();
   const ref = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const close = () => ref.current?.close();
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    const onClose = () => setOpen(false);
+    d.addEventListener("close", onClose);
+    return () => d.removeEventListener("close", onClose);
+  }, []);
   const [explore, ...rest] = groups;
   const sections = explore.items.filter((i) => i.href !== "/");
 
@@ -31,7 +39,11 @@ export function SiteMenu({ groups }: { groups: ShellNavGroup[] }) {
         type="button"
         aria-label={t("openMenu")}
         aria-haspopup="dialog"
-        onClick={() => ref.current?.showModal()}
+        aria-expanded={open}
+        onClick={() => {
+          ref.current?.showModal();
+          setOpen(true);
+        }}
         className={buttonClasses({ variant: "ghost", size: "icon", className: "lg:hidden" })}
       >
         <Menu aria-hidden className="!size-5" />

@@ -20,12 +20,12 @@
 - Uygulama kabuğu (yan menü, alt menü, dashboard başlığı) **yok**. Üstte tek, sabit, **opak** 64px çubuk (`header.nav`): solda wordmark, ortada bölümler (≥1024px, aktif bölüm 2px kobalt alt çizgi, animasyonsuz), sağda dil, tema, paylaş/QR, CV. <1024px: menü düğmesi → **tam ekran** menü (bölümler + ürünler; FD Portföy, Lotlist'in altında iç içe).
 - Tek içerik kenarı `.wrap` (en çok 1280px; kenar boşluğu 24 / 48 / 80). Nav, her bölüm ve footer aynı çizgide.
 - Ana sayfa bölümleri birer **ekran** (`.section`, `--h: 1|2`; iki ekranlık bölüm `.g2-row1/.g2-row2` ile iki grup). Bölümler yalnız boşlukla ayrılır; kutu içinde kutu, bölüm arası çizgi yok. Liste satırları 1px çizgiyle kapanabilir.
-- Sıra: hero → öne çıkanlar → ürünler ve projeler → ne yapıyorum → deneyim → hakkımda; **iletişim her sayfanın kapanışıdır** (`footer.closing#contact`, iletişim + QR + footer şeridi).
+- Sıra: hero → öne çıkanlar → ürünler ve projeler → ne yapıyorum → deneyim → hakkımda; **iletişim her sayfanın kapanışıdır** (`footer.closing#contact`: tek `.wrap` içinde iletişim + QR, en altta aynı zeminde © / bölüm bağlantıları satırı; tam genişlik bant yok).
 - Proje detayı: üstte başlık/rozet/yığın + `.wrap` genişliğinde ana görsel; altta "şartname" satırları (solda mono etiket, sağda içerik); Lotlist ⇄ FD Portföy aile kartları korunur.
 
 ## Görseller
 - Ürün görselleri yalnız `public/projects/**` altındaki **gerçek ekran görüntüleri** veya markasız, sahte verili **"Temsilî arayüz"** mockup'larıdır. Stok fotoğraf ürün ya da sahip yerine kullanılmaz; sahte logo yok. Sahibin fotoğrafı `public/images/profile.*`.
-- Mockup içeriği ekran okuyuculardan gizlenir (`aria-hidden`; sarmalayıcıda tek `role="img"` etiketi). "Temsilî arayüz" etiketi çerçevenin köşesinde görünür; **görselin altına açıklama/alt yazı konmaz**.
+- Mockup içeriği ekran okuyuculardan gizlenir (`aria-hidden`; sarmalayıcıda tek `role="img"` etiketi). "Temsilî arayüz" etiketi çerçevenin köşesinde görünür (telefondaki 96px katalog küçük resminde gizli, ≥640px ve detay sayfasında görünür); **görselin altına açıklama/alt yazı konmaz**.
 - Ürün ekran görüntülerinde hesap/oturum arayüzü (avatar, bildirim, bölge seçici), eski marka adları ve geliştirme göstergeleri görünmez.
 - Efekt: WebGL/shader yok. Hero'da tek statik CSS zemini (`--hero-ground`, üstten soğuk mavi ışık).
 

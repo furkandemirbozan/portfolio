@@ -56,8 +56,8 @@ export async function Experience() {
             {points.length > 0 ? (
               <ul className="flex flex-col gap-1.5 text-[15px] leading-relaxed text-fg-muted lg:col-span-5">
                 {points.map((p) => (
-                  <li key={p} className="relative pl-4 text-pretty">
-                    <span aria-hidden className="absolute top-[0.7em] left-0 h-px w-2 bg-fg-subtle" />
+                  <li key={p} className="relative text-pretty lg:pl-4">
+                    <span aria-hidden className="absolute top-[0.7em] left-0 hidden h-px w-2 bg-fg-subtle lg:block" />
                     {p}
                   </li>
                 ))}
@@ -76,11 +76,11 @@ export async function Experience() {
           <h2 id="experience-title" className="text-h2">
             {t(site.sections.experience, locale)}
           </h2>
-          <h3 className="text-meta mt-10 mb-2 text-fg-muted">{te("work")}</h3>
+          <h3 className="text-h3 mt-10 mb-2">{te("work")}</h3>
           {rows(experience, false)}
         </div>
         <div className="g2-row2">
-          <h3 className="text-meta mb-2 text-fg-muted">{t(site.sections.education, locale)}</h3>
+          <h3 className="text-h3 mb-2">{t(site.sections.education, locale)}</h3>
           {rows(education, true)}
         </div>
       </div>

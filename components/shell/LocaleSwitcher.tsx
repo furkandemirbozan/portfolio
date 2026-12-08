@@ -29,7 +29,7 @@ export function LocaleSwitcher() {
             aria-current={current ? "true" : undefined}
             className={cn(
               "text-micro grid h-full min-w-11 place-items-center rounded-[4px] px-2",
-              current ? "bg-overlay text-fg" : "text-fg-muted hover:text-fg",
+              current ? "bg-accent-soft text-accent-text" : "text-fg-muted hover:text-fg",
             )}
           >
             {t(locale)}

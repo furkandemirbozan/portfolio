@@ -111,7 +111,11 @@ export function ProjectVisual({
       {/* Visible "Illustrative interface" tag on the frame's corner (no caption under pictures). */}
       <span
         aria-hidden
-        className="mock-tag text-micro rounded-chip border border-border bg-elevated px-2 py-1 text-fg-muted"
+        className={cn(
+          "mock-tag text-micro rounded-chip border border-border bg-elevated px-2 py-1 text-fg-muted",
+          // A 96px phone thumbnail would be all label; the tag shows from 640px and on the detail page.
+          thumb && "max-sm:hidden",
+        )}
       >
         {projectStrings[locale].mockupLabel}
       </span>

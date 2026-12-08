@@ -25,7 +25,7 @@ export async function WhatIDo() {
           {site.whatIDo.areas.map((area, i) => (
             <li
               key={area.id}
-              className={`grid grid-cols-[3rem_minmax(0,1fr)] gap-x-2 border-t border-border py-6 lg:col-span-6 ${i === 4 ? "sm:col-span-2 lg:col-span-12" : ""}`}
+              className={`grid grid-cols-[3rem_minmax(0,1fr)] gap-x-2 border-t border-border py-6 lg:col-span-6`}
             >
               <span className="text-index pt-1 text-accent-text">{pad(i + 1)}</span>
               <div>
@@ -40,7 +40,7 @@ export async function WhatIDo() {
         </div>
 
         <div className="g2-row2">
-          <h3 className="text-meta text-fg-muted">{t(site.sections.skills, locale)}</h3>
+          <h3 className="text-h3">{t(site.sections.skills, locale)}</h3>
           <dl aria-label={tw("skillsLabel")} className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
             {groups.map((g) => (
               <div key={g.id} className="border-t-2 border-fg pt-4">

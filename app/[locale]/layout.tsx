@@ -6,7 +6,7 @@ import { Providers } from "@/components/providers/Providers";
 import { brand, brandTitle } from "@/config/brand";
 import { routing } from "@/i18n/routing";
 import { getSite } from "@/lib/content";
-import { ogLocale, pageAlternates, siteUrl } from "@/lib/seo";
+import { localePath, ogLocale, pageAlternates, siteUrl } from "@/lib/seo";
 import { mono, sans } from "../fonts";
 import "@/styles/tokens.css";
 
@@ -32,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: pageAlternates("/", locale),
     openGraph: {
       type: "website",
+      url: localePath("/", locale),
       siteName: brandTitle,
       locale: ogLocale[locale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => ogLocale[l]),

@@ -409,3 +409,14 @@ html:has(dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .lock-pop { animation: none; }
 }
+
+/* Featured scroll showcase (ScrollShowcase): only md+ with motion allowed; else the card grid. */
+.scrub-track { display: none; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .scrub-track { display: block; }
+  .scrub-fallback { display: none; }
+}
+.scrub-copy { animation: scrub-copy-in 360ms var(--ease-out); }
+@keyframes scrub-copy-in {
+  from { opacity: 0; transform: translateY(10px); }
+}

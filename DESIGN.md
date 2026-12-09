@@ -48,3 +48,7 @@
 
 ## Özel portal bağlantısı
 - Başlıktaki küçük kilit simgesi (`AccountSlot`) yalnız `NEXT_PUBLIC_PORTAL_URL` tanımlıyken görünür. Tıklayınca küçük bir pencerede e-posta + şifre sorar; bunlar `fetch` ile portalın `/api/login` ucuna JSON modunda (`Accept: application/json`, FormData → CORS basit istek) gider, kontrol portalda yapılır. Doğruysa pencere kapanır ve kilit animasyonla açılır (reduced-motion'da animasyonsuz); portal 10 dk geçerli bir bilet döndürür. Açık kilide tıklamak portalın `/api/login/ticket?t=…` ucuna gider; portal bileti kendi oturum çerezine çevirip `/apps`'e yönlendirir. `/giris` sayfası yedek olarak durur.
+
+## Öne çıkanlar — kaydırmalı sahne
+- `FeaturedProjects` md+ ve hareket azaltma kapalıyken `ScrollShowcase` gösterir: uzun pist (ürün başına ~95vh) + `top-14` yapışkan sahne. Doğal kaydırma 0→1 ilerlemeye çevrilir (rAF, passive scroll; scroll-jacking yok), ürün başına bir bölüm. Sağdaki görsel bir sonraki ürüne alttan `clip-path` perdesiyle geçer ve hafifçe kayar; soldaki yazı/sekme geçişin ortasında değişir; altta ilerleme çizgisi. Yalnız `transform`/`clip-path` yazılır.
+- Mobilde ve `prefers-reduced-motion`'da eski 2 sütunlu kart ızgarası gösterilir (`.scrub-track` / `.scrub-fallback`, tokens.css).

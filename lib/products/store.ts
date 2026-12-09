@@ -40,9 +40,14 @@ async function readBlob(): Promise<Project[] | null> {
   }
 }
 
-/** Cached read (tag `products`); invalidated by every mutation. */
+/**
+ * Cached read (tag `products`); invalidated by every mutation.
+ * `use cache: remote` = one cache shared by every server instance (Vercel provides the handler).
+ * Plain `use cache` is per-instance memory: a mutation only cleared the instance that handled it,
+ * so other instances kept re-rendering pages (sidebar!) with the deleted/old product.
+ */
 export async function getAllProducts(): Promise<Project[]> {
-  "use cache";
+  "use cache: remote";
   cacheTag(PRODUCTS_TAG);
   cacheLife("max");
   const stored = hasBlob() ? await readBlob() : await readLocal();

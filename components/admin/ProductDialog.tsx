@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/Button";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import type { Project } from "@/content/projects";
 import { ICONS } from "@/lib/products/validate";
 import type { AdminRequest } from "./events";
@@ -65,7 +65,6 @@ type Form = Record<string, string>;
 
 export default function ProductDialog({ request, onClose }: { request: AdminRequest; onClose: () => void }) {
   const t = L[useLocale() === "en" ? "en" : "tr"];
-  const router = useRouter();
   const pathname = usePathname();
   const ref = useRef<HTMLDialogElement>(null);
   const [all, setAll] = useState<Project[] | null>(null);
@@ -132,9 +131,13 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
   }
   const done = (goHome?: boolean, slug?: string) => {
     ref.current?.close();
-    if (goHome) router.replace("/");
-    else if (slug && request.mode === "create") router.push(`/projects/${slug}`);
-    else router.refresh();
+    // Full navigation: the shell (sidebar) is a shared layout the client router keeps, so a soft
+    // push/refresh right after a route-handler mutation can keep showing the old product list.
+    const prefix = window.location.pathname.startsWith("/en") ? "/en" : "";
+    const renamed = request.mode === "edit" && slug && slug !== request.slug && pathname === `/projects/${request.slug}`;
+    if (goHome) window.location.replace(prefix || "/");
+    else if (slug && (request.mode === "create" || renamed)) window.location.assign(`${prefix}/projects/${slug}`);
+    else window.location.reload();
   };
 
   async function submit(e: FormEvent) {

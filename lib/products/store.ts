@@ -31,7 +31,9 @@ async function readBlob(): Promise<Project[] | null> {
     const { blobs } = await list({ prefix: BLOB_PATH, limit: 5 });
     const hit = blobs.find((b) => b.pathname === BLOB_PATH);
     if (!hit) return null;
-    const res = await fetch(`${hit.url}?v=${new Date(hit.uploadedAt).getTime()}`);
+    // Unique query → never a CDN hit: right after a write, `list()`'s uploadedAt can still be the
+    // previous one, so a timestamp-keyed URL could serve the old document.
+    const res = await fetch(`${hit.url}?r=${Date.now()}-${Math.random().toString(36).slice(2)}`, { cache: "no-store" });
     if (!res.ok) return null;
     const data = (await res.json()) as unknown;
     return Array.isArray(data) ? (data as Project[]) : null;

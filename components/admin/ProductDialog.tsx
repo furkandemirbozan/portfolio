@@ -16,7 +16,7 @@ const L = {
     hlTr: "Öne çıkanlar (TR, satır başına bir)", hlEn: "Öne çıkanlar (EN, isteğe bağlı)", tags: "Etiketler (virgülle)", stack: "Teknolojiler (virgülle)",
     year: "Yıl", catTr: "Alan (TR)", catEn: "Alan (EN, isteğe bağlı)", accent: "Vurgu rengi", icon: "İkon", status: "Durum", parent: "Üst ürün",
     none: "Yok (ana ürün)", featured: "Öne çıkanlara eklensin mi?", featuredHint: "Evet: yan menüde ve ana sayfadaki kaydırmalı öne çıkanlarda görünür (görsel zorunlu). Hayır: Projeler listesinde görünür.", yes: "Evet", no: "Hayır", order: "Sıra", live: "Canlı link", repo: "Repo linki",
-    priv: "Private / İstek üzerine demo (linkleri gizler)", image: "Görsel (isteğe bağlı, ≤4 MB)", imageReq: "Görsel (zorunlu — öne çıkanlar animasyonu için, ≤4 MB)", eImgReq: "Öne çıkanlara eklenecek ürün için görsel yüklemelisin.", rmImage: "Mevcut görseli kaldır",
+    priv: "Private / İstek üzerine demo (linkleri gizler)", image: "Görsel (isteğe bağlı, ≤4 MB)", imageReq: "Görsel (zorunlu — öne çıkanlar animasyonu için, ≤4 MB)", eImgReq: "Öne çıkanlara eklenecek ürün için görsel yüklemelisin.", eFeatQ: "“Öne çıkanlara eklensin mi?” sorusunu Evet ya da Hayır olarak yanıtla.", rmImage: "Mevcut görseli kaldır",
     live_: "Canlı", public_: "Açık kaynak", internal_: "Kurum içi", loading: "Yükleniyor…", saving: "Kaydediliyor…",
     e401: "Parola yanlış.", e429: "Çok fazla deneme. Biraz sonra tekrar dene.", e503: "Yönetim kapalı ya da depolama ayarlanmamış (ADMIN_PASSWORD / Blob).",
     e409: "Önce bu ürünün alt ürünlerini kaldır ya da başka ürüne taşı.", e404: "Ürün bulunamadı.", e400: "Alanları kontrol et", eNet: "Bağlantı hatası.",
@@ -28,7 +28,7 @@ const L = {
     hlTr: "Highlights (TR, one per line)", hlEn: "Highlights (EN, optional)", tags: "Tags (comma-separated)", stack: "Stack (comma-separated)",
     year: "Year", catTr: "Category (TR)", catEn: "Category (EN, optional)", accent: "Accent colour", icon: "Icon", status: "Status", parent: "Parent product",
     none: "None (top-level)", featured: "Add to featured?", featuredHint: "Yes: shown in the sidebar and the home scroll showcase (image required). No: shown in the Projects list.", yes: "Yes", no: "No", order: "Order", live: "Live URL", repo: "Repo URL",
-    priv: "Private / Demo on request (hides links)", image: "Image (optional, ≤4 MB)", imageReq: "Image (required for the featured showcase, ≤4 MB)", eImgReq: "Upload an image to add this product to featured.", rmImage: "Remove current image",
+    priv: "Private / Demo on request (hides links)", image: "Image (optional, ≤4 MB)", imageReq: "Image (required for the featured showcase, ≤4 MB)", eImgReq: "Upload an image to add this product to featured.", eFeatQ: "Answer “Add to featured?” with Yes or No.", rmImage: "Remove current image",
     live_: "Live", public_: "Open source", internal_: "Internal", loading: "Loading…", saving: "Saving…",
     e401: "Wrong password.", e429: "Too many attempts. Try again later.", e503: "Admin disabled or storage not configured (ADMIN_PASSWORD / Blob).",
     e409: "Remove or move this product's sub-products first.", e404: "Product not found.", e400: "Check the fields", eNet: "Network error.",
@@ -71,14 +71,15 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
   const [all, setAll] = useState<Project[] | null>(null);
   const [pw, setPw] = useState(""); // memory only: never persisted
   const [f, setF] = useState<Form>({});
-  const [flags, setFlags] = useState({ featured: false, isPrivate: false, rmImage: false });
+  // featured: null until the owner answers the question (new products) — no silent default.
+  const [flags, setFlags] = useState<{ featured: boolean | null; isPrivate: boolean; rmImage: boolean }>({ featured: null, isPrivate: false, rmImage: false });
   const [file, setFile] = useState<File | null>(null);
   const [slugTouched, setSlugTouched] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
   const editing = request.mode !== "create" ? (all?.find((p) => p.slug === request.slug) ?? null) : null;
-  const isFeatured = flags.featured && !f.parent;
+  const isFeatured = Boolean(flags.featured) && !f.parent;
   const legacyMockup = Boolean(editing?.featured && !editing.images.length);
   const hasImage = Boolean(file) || (Boolean(editing?.images.length) && !flags.rmImage);
   const needImage = isFeatured && !hasImage && !legacyMockup;
@@ -157,7 +158,7 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
   const done = async (goHome?: boolean, slug?: string) => {
     if (request.mode === "delete") await settled((l) => !l.some((p) => p.slug === request.slug));
     else if (slug) {
-      const featured = flags.featured && !f.parent;
+      const featured = Boolean(flags.featured) && !f.parent;
       await settled((l) => l.some((p) => p.slug === slug && p.title === f.title?.trim() && p.featured === featured));
     }
     ref.current?.close();
@@ -173,6 +174,7 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
   async function submit(e: FormEvent) {
     e.preventDefault();
     setErr("");
+    if (request.mode !== "delete" && !f.parent && flags.featured === null) return setErr(t.eFeatQ);
     if (request.mode !== "delete" && needImage) return setErr(t.eImgReq);
     setBusy(true);
     try {
@@ -196,7 +198,7 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
         title: f.title, slug: f.slug, taglineTr: f.taglineTr, taglineEn: f.taglineEn, descTr: f.descTr, descEn: f.descEn,
         highlightsTr: lines(f.hlTr ?? ""), highlightsEn: lines(f.hlEn ?? ""), tags: csv(f.tags ?? ""), stack: csv(f.stack ?? ""),
         year: f.year ? Number(f.year) : null, categoryTr: f.categoryTr, categoryEn: f.categoryEn, accent: f.accent, icon: f.icon,
-        status: f.status, parent: f.parent || null, featured: flags.featured, order: f.order ? Number(f.order) : undefined,
+        status: f.status, parent: f.parent || null, featured: Boolean(flags.featured), order: f.order ? Number(f.order) : undefined,
         live: f.live, repo: f.repo, isPrivate: flags.isPrivate, ...(image !== undefined ? { image } : {}),
       };
       const res = editing
@@ -286,7 +288,7 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
                     <div className="mt-1 flex gap-5">
                       {[true, false].map((v) => (
                         <label key={String(v)} className="flex min-h-11 items-center gap-2 text-[14px] text-fg">
-                          <input type="radio" name="featured" checked={flags.featured === v} onChange={() => setFlags((s) => ({ ...s, featured: v }))} className="size-5 accent-[var(--accent)]" />
+                          <input type="radio" name="featured" required checked={flags.featured === v} onChange={() => setFlags((s) => ({ ...s, featured: v }))} className="size-5 accent-[var(--accent)]" />
                           {v ? t.yes : t.no}
                         </label>
                       ))}

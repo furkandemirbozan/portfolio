@@ -374,3 +374,27 @@ html:has(dialog[open]) {
     backdrop-filter: none !important;
   }
 }
+
+/* Header lock (AccountSlot): shackle lifts and swings open around its right leg, body nudges. */
+.lock-btn .lock-shackle {
+  transform-box: view-box;
+  transform-origin: 17px 11px;
+  transition: transform 320ms var(--ease-out);
+}
+.lock-btn .lock-body {
+  transform-box: view-box;
+  transform-origin: 12px 16.5px;
+}
+.lock-btn[data-open] .lock-shackle {
+  transform: translateY(-2.5px) rotate(-28deg);
+}
+.lock-btn[data-open] .lock-body {
+  animation: lock-nudge 320ms var(--ease-out);
+}
+@keyframes lock-nudge {
+  40% { transform: scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lock-btn .lock-shackle { transition: none; }
+  .lock-btn[data-open] .lock-body { animation: none; }
+}

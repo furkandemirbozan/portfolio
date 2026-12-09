@@ -2,7 +2,7 @@
 // Sections and pages read data ONLY through this module so the source can move later
 // (CMS, packages/content) without touching components.
 import type { Project } from "@/content/projects";
-import { getAllProducts } from "@/lib/products/store";
+import { getAllProducts, readFresh } from "@/lib/products/store";
 import { site } from "@/content/site";
 import { experience, education, timelineLabels } from "@/content/experience";
 import { skillGroups, skillNameEn } from "@/content/skills";
@@ -51,8 +51,9 @@ export async function getProject(slug: string): Promise<Project | undefined> {
   return (await getAllProducts()).find((p) => p.slug === slug);
 }
 
+/** Build-time only (generateStaticParams): plain read, no request APIs. */
 export async function getProjectSlugs(): Promise<string[]> {
-  return (await getProjects()).map((p) => p.slug);
+  return (await readFresh()).map((p) => p.slug);
 }
 
 /**

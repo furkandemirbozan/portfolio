@@ -15,18 +15,35 @@ import { getShellNav } from "./nav";
  *  lg+:  [ sticky sidebar 252/68 ] [ sticky h-14 header / main max-w-1320 / footer ]
  *  <lg:  header (menu → left drawer) / main / fixed bottom nav
  */
+/** Nav-driven parts read product data per request → streamed inside Suspense (static shell). */
+async function SidebarSlot({ homeLabel, navLabel }: { homeLabel: string; navLabel: string }) {
+  return <Sidebar groups={await getShellNav()} homeLabel={homeLabel} navLabel={navLabel} />;
+}
+async function HeaderSlot({ homeLabel }: { homeLabel: string }) {
+  return <Header groups={await getShellNav()} homeLabel={homeLabel} />;
+}
+async function BottomNavSlot({ label }: { label: string }) {
+  const items = (await getShellNav()).flatMap((g) => g.items).filter((i) => i.mobile);
+  return <MobileBottomNav items={items} label={label} />;
+}
+
 export async function AppFrame({ children }: { children: ReactNode }) {
-  const [groups, t] = await Promise.all([getShellNav(), getTranslations("a11y")]);
-  const mobileItems = groups.flatMap((g) => g.items).filter((i) => i.mobile);
+  const t = await getTranslations("a11y");
 
   return (
     <>
       <SkipLink />
       <ProductAdminHost />
       <div className="flex min-h-svh">
-        <Sidebar groups={groups} homeLabel={t("home")} navLabel={t("primaryNav")} />
+        <Suspense
+          fallback={<div aria-hidden className="app-sidebar sticky top-0 hidden h-dvh shrink-0 border-r border-border bg-surface lg:block" />}
+        >
+          <SidebarSlot homeLabel={t("home")} navLabel={t("primaryNav")} />
+        </Suspense>
         <div className="flex min-w-0 flex-1 flex-col">
-          <Header groups={groups} homeLabel={t("home")} />
+          <Suspense fallback={<div aria-hidden className="sticky top-0 z-30 h-14 shrink-0 border-b border-border bg-bg" />}>
+            <HeaderSlot homeLabel={t("home")} />
+          </Suspense>
           <main
             id="main"
             tabIndex={-1}
@@ -38,7 +55,7 @@ export async function AppFrame({ children }: { children: ReactNode }) {
         </div>
       </div>
       <Suspense fallback={null}>
-        <MobileBottomNav items={mobileItems} label={t("primaryNav")} />
+        <BottomNavSlot label={t("primaryNav")} />
       </Suspense>
     </>
   );

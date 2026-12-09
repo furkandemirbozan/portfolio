@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getLocale } from "next-intl/server";
 import { About } from "@/components/marketing/about/About";
 import { Contact } from "@/components/marketing/contact/Contact";
@@ -25,11 +26,16 @@ export default async function HomePage() {
       {/* First screen at ≥900px tall (and the LCP image at 1920×1200) → never behind a Reveal
           (05 §7.5, T30 M1). */}
       <Section id="featured" title={t(site.sections.featured, locale)}>
-        <FeaturedProjects />
+        {/* Product data is read per request (lib/products/store.ts) → streamed. */}
+        <Suspense fallback={<div className="min-h-[60svh]" />}>
+          <FeaturedProjects />
+        </Suspense>
       </Section>
       <Section id="projects" title={t(site.sections.projects, locale)}>
         <Reveal>
-          <ProjectGrid />
+          <Suspense fallback={<div className="min-h-[40svh]" />}>
+            <ProjectGrid />
+          </Suspense>
         </Reveal>
       </Section>
       <WhatIDo />

@@ -6,7 +6,8 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { get, put } from "@vercel/blob";
-import { cacheLife, cacheTag } from "next/cache";
+import { connection } from "next/server";
+import { cache } from "react";
 import { projects as seed, type Project } from "@/content/projects";
 
 export const PRODUCTS_TAG = "products";
@@ -41,18 +42,16 @@ async function readBlob(): Promise<Project[] | null> {
 }
 
 /**
- * Cached read (tag `products`); invalidated by every mutation.
- * `use cache: remote` = one cache shared by every server instance (Vercel provides the handler).
- * Plain `use cache` is per-instance memory: a mutation only cleared the instance that handled it,
- * so other instances kept re-rendering pages (sidebar!) with the deleted/old product.
+ * Per-request read (deduped within one render by React `cache`). Deliberately NOT `use cache`:
+ * on Vercel the cached copy (in-memory or remote) kept serving the old list after a mutation —
+ * a new product 404'd and a deleted one stayed in the sidebar. Product-driven UI therefore renders
+ * at request time (inside Suspense); the page shell stays static.
  */
-export async function getAllProducts(): Promise<Project[]> {
-  "use cache: remote";
-  cacheTag(PRODUCTS_TAG);
-  cacheLife("max");
+export const getAllProducts = cache(async (): Promise<Project[]> => {
+  await connection();
   const stored = hasBlob() ? await readBlob() : await readLocal();
   return stored ?? seed;
-}
+});
 
 /** Uncached read used by mutations (must see the latest document, not a cache entry). */
 export async function readFresh(): Promise<Project[]> {

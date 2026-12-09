@@ -37,6 +37,10 @@ export async function generateStaticParams() {
   return (await getProjectSlugs()).map((slug) => ({ slug }));
 }
 
+// Product data is read per request (lib/products/store.ts): metadata and the 404 decision need it,
+// so this route renders at request time (correct status for new/deleted products).
+export const instant = false;
+
 async function resolveLang(): Promise<Locale> {
   const locale = await rootLocale();
   return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;

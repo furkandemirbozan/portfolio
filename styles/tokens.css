@@ -398,3 +398,14 @@ html:has(dialog[open]) {
   .lock-btn .lock-shackle { transition: none; }
   .lock-btn[data-open] .lock-body { animation: none; }
 }
+/* Lock popover: grows from the lock (top-right), 160ms. */
+.lock-pop {
+  transform-origin: top right;
+  animation: lock-pop-in 160ms var(--ease-out);
+}
+@keyframes lock-pop-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lock-pop { animation: none; }
+}

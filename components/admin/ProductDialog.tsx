@@ -64,7 +64,8 @@ function Check({ label, checked, onChange }: { label: string; checked: boolean; 
 type Form = Record<string, string>;
 
 export default function ProductDialog({ request, onClose }: { request: AdminRequest; onClose: () => void }) {
-  const t = L[useLocale() === "en" ? "en" : "tr"];
+  const useTr = useLocale() !== "en";
+  const t = L[useTr ? "tr" : "en"];
   const pathname = usePathname();
   const ref = useRef<HTMLDialogElement>(null);
   const [all, setAll] = useState<Project[] | null>(null);
@@ -127,7 +128,15 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
   async function explain(res: Response) {
     const j = (await res.json().catch(() => ({}))) as { errors?: string[] };
     const m: Record<number, string> = { 401: t.e401, 429: t.e429, 503: t.e503, 409: t.e409, 404: t.e404 };
-    setErr(res.status === 400 ? `${t.e400}: ${(j.errors ?? []).join(", ")}` : (m[res.status] ?? t.eNet));
+    const tr = useTr;
+    const human: Record<string, [string, string]> = {
+      "slug: taken": ["Bu slug ile bir ürün zaten var; başka bir slug yaz.", "A product with this slug already exists; pick another."],
+      "slug: invalid": ["Slug yalnız küçük harf, rakam ve tire içerebilir (ör. benim-urunum).", "Slug may only contain lowercase letters, digits and hyphens."],
+      "slug: reserved": ["Bu slug ayrılmış; başka bir slug yaz.", "This slug is reserved; pick another."],
+      "image: required-for-featured": [t.eImgReq, t.eImgReq],
+    };
+    const msgs = (j.errors ?? []).map((e) => human[e]?.[tr ? 0 : 1] ?? e);
+    setErr(res.status === 400 ? `${t.e400}: ${msgs.join(" ")}` : (m[res.status] ?? t.eNet));
   }
   const done = (goHome?: boolean, slug?: string) => {
     ref.current?.close();
@@ -216,7 +225,7 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
                   onChange={(e) => setF((s) => ({ ...s, title: e.target.value, ...(slugTouched ? {} : { slug: slugify(e.target.value) }) }))} />
               </Field>
               <Field label={t.slug}>
-                <input required readOnly={Boolean(editing)} maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" className={input} value={f.slug ?? ""}
+                <input required readOnly={Boolean(editing)} maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" title={useTr ? "Yalnız küçük harf, rakam ve tire (ör. benim-urunum)" : "Lowercase letters, digits and hyphens only"} className={input} value={f.slug ?? ""}
                   onChange={(e) => { setSlugTouched(true); set("slug")(e); }} />
               </Field>
               <div className="grid gap-4 sm:grid-cols-2">

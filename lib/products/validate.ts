@@ -111,6 +111,12 @@ export function buildProject(
     else images = [{ src, width: Math.round(w), height: Math.round(h), alt: { tr: title, en: title } }];
   }
 
+  // Featured products run in the home scroll showcase → a real image is required there.
+  // Legacy featured products that already ship a built-in mockup (featured, no image) are exempt.
+  const wantsFeatured = !parent && Boolean(r.featured);
+  const legacyMockup = Boolean(existing?.featured && !existing.images.length);
+  if (wantsFeatured && !images.length && !legacyMockup) errors.push("image: required-for-featured");
+
   if (errors.length) return { ok: false, errors };
 
   const taglineEn = str(r.taglineEn, 160) || taglineTr;

@@ -52,3 +52,5 @@
 ## Öne çıkanlar — kaydırmalı sahne
 - `FeaturedProjects` md+ ve hareket azaltma kapalıyken `ScrollShowcase` gösterir: uzun pist (ürün başına ~95vh) + `top-14` yapışkan sahne. Doğal kaydırma 0→1 ilerlemeye çevrilir (rAF, passive scroll; scroll-jacking yok), ürün başına bir bölüm. Sağdaki görsel bir sonraki ürüne alttan `clip-path` perdesiyle geçer ve hafifçe kayar; soldaki yazı/sekme geçişin ortasında değişir; altta ilerleme çizgisi. Yalnız `transform`/`clip-path` yazılır.
 - Mobilde ve `prefers-reduced-motion`'da eski 2 sütunlu kart ızgarası gösterilir (`.scrub-track` / `.scrub-fallback`, tokens.css).
+
+- Yeni ürün formu "Öne çıkanlara eklensin mi?" diye sorar (varsayılan Hayır). Evet → yan menü + kaydırmalı öne çıkanlar; bu durumda görsel **zorunludur** (istemci + sunucu `image: required-for-featured`). Hazır mockup'lı eski öne çıkanlar (görselsiz) muaftır. Hayır → Projeler ızgarası.

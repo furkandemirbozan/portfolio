@@ -5,7 +5,7 @@
 import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { list, put } from "@vercel/blob";
+import { get, put } from "@vercel/blob";
 import { cacheLife, cacheTag } from "next/cache";
 import { projects as seed, type Project } from "@/content/projects";
 
@@ -28,14 +28,12 @@ async function readLocal(): Promise<Project[] | null> {
 
 async function readBlob(): Promise<Project[] | null> {
   try {
-    const { blobs } = await list({ prefix: BLOB_PATH, limit: 5 });
-    const hit = blobs.find((b) => b.pathname === BLOB_PATH);
-    if (!hit) return null;
-    // Unique query → never a CDN hit: right after a write, `list()`'s uploadedAt can still be the
-    // previous one, so a timestamp-keyed URL could serve the old document.
-    const res = await fetch(`${hit.url}?r=${Date.now()}-${Math.random().toString(36).slice(2)}`, { cache: "no-store" });
-    if (!res.ok) return null;
-    const data = (await res.json()) as unknown;
+    // Origin read (useCache: false): the public CDN keeps serving the previous products.json for a
+    // while after an overwrite — and ignores cache-busting query strings — which made a just-created
+    // product 404 and the sidebar lag until a later reload.
+    const res = await get(BLOB_PATH, { access: "public", useCache: false });
+    if (!res || res.statusCode !== 200 || !res.stream) return null;
+    const data = JSON.parse(await new Response(res.stream).text()) as unknown;
     return Array.isArray(data) ? (data as Project[]) : null;
   } catch {
     return null;
@@ -65,6 +63,7 @@ export async function writeProducts(all: Project[]): Promise<void> {
       contentType: "application/json",
       addRandomSuffix: false,
       allowOverwrite: true,
+      // Nothing reads products.json through the CDN anymore (see readBlob); keep edge copies short.
       cacheControlMaxAge: 60,
     });
     return;

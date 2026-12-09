@@ -54,3 +54,5 @@
 - Mobilde ve `prefers-reduced-motion`'da eski 2 sütunlu kart ızgarası gösterilir (`.scrub-track` / `.scrub-fallback`, tokens.css).
 
 - Yeni ürün formu "Öne çıkanlara eklensin mi?" diye sorar (varsayılan Hayır). Evet → yan menü + kaydırmalı öne çıkanlar; bu durumda görsel **zorunludur** (istemci + sunucu `image: required-for-featured`). Hazır mockup'lı eski öne çıkanlar (görselsiz) muaftır. Hayır → Projeler ızgarası.
+- Blob okuması `get(products.json, { useCache: false })` ile asıl depodan yapılır: CDN, üzerine yazılan dosyanın eski kopyasını bir süre sunuyor (sorgu parametresini de yok sayıyor), bu da yeni ürünün 404 vermesine ve yan menünün gecikmesine yol açıyordu. Kayıt/silme sonrası tam sayfa yenilenir.
+- Uçtan uca test: `npm run test:e2e-admin` — yerel production build'e karşı (`next build && next start`, `LOCAL_PRODUCTS_FILE=1`, test parolası `.data/e2e.env`); canlıya asla çalıştırılmaz (betik localhost dışını reddeder).

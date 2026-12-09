@@ -138,7 +138,28 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
     const msgs = (j.errors ?? []).map((e) => human[e]?.[tr ? 0 : 1] ?? e);
     setErr(res.status === 400 ? `${t.e400}: ${msgs.join(" ")}` : (m[res.status] ?? t.eNet));
   }
-  const done = (goHome?: boolean, slug?: string) => {
+  /**
+   * Blob takes a few seconds to serve the new products.json everywhere. Wait until the public list
+   * (same read path as the pages) reflects the change twice in a row, then navigate — otherwise the
+   * next page render still sees the old list (new product 404s, deleted one stays in the sidebar).
+   */
+  async function settled(ok: (list: Project[]) => boolean) {
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    let hits = 0;
+    for (let i = 0; i < 40 && hits < 2; i++) {
+      const list = await fetch(`/api/products?t=${Date.now()}`, { cache: "no-store" })
+        .then((r) => (r.ok ? (r.json() as Promise<Project[]>) : null))
+        .catch(() => null);
+      hits = list && ok(list) ? hits + 1 : 0;
+      if (hits < 2) await sleep(400);
+    }
+  }
+  const done = async (goHome?: boolean, slug?: string) => {
+    if (request.mode === "delete") await settled((l) => !l.some((p) => p.slug === request.slug));
+    else if (slug) {
+      const featured = flags.featured && !f.parent;
+      await settled((l) => l.some((p) => p.slug === slug && p.title === f.title?.trim() && p.featured === featured));
+    }
     ref.current?.close();
     // Full navigation: the shell (sidebar) is a shared layout the client router keeps, so a soft
     // push/refresh right after a route-handler mutation can keep showing the old product list.
@@ -159,7 +180,7 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
         const res = await send("DELETE", `/api/admin/products/${request.slug}`);
         if (!res) return;
         if (!res.ok) return await explain(res);
-        return done(pathname === `/projects/${request.slug}` || pathname.startsWith("/projects/"));
+        return await done(pathname === `/projects/${request.slug}` || pathname.startsWith("/projects/"));
       }
       let image: { src: string; width: number; height: number } | null | undefined = flags.rmImage ? null : undefined;
       if (file) {
@@ -183,7 +204,7 @@ export default function ProductDialog({ request, onClose }: { request: AdminRequ
         : await send("POST", "/api/admin/products", payload);
       if (!res) return;
       if (!res.ok) return await explain(res);
-      done(false, f.slug);
+      await done(false, f.slug);
     } finally {
       setBusy(false);
     }

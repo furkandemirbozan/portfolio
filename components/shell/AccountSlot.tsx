@@ -27,7 +27,10 @@ const field =
 export function AccountSlot() {
   // Shared unlock state (also shows the owner-only product controls, components/admin/unlock.ts).
   const ticket = useTicket();
-  const [panel, setPanel] = useState(false);
+  // "login" = sign-in form, "relock" = "Kilitlemek ister misin?" confirm, null = closed.
+  const [pop, setPop] = useState<"login" | "relock" | null>(null);
+  const panel = pop !== null;
+  const setPanel = (v: boolean) => setPop(v ? "login" : null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -51,12 +54,16 @@ export function AccountSlot() {
   const open = Boolean(ticket);
 
   const onLock = () => {
-    if (ticket) {
-      window.location.href = `${PORTAL_URL}/api/login/ticket?t=${encodeURIComponent(ticket)}`;
-      return;
-    }
     setError(null);
-    setPanel((p) => !p);
+    // Open lock → ask to relock; closed lock → sign-in form.
+    setPop((p) => (p ? null : ticket ? "relock" : "login"));
+  };
+  const goPortal = () => {
+    if (ticket) window.location.href = `${PORTAL_URL}/api/login/ticket?t=${encodeURIComponent(ticket)}`;
+  };
+  const relock = () => {
+    setPop(null);
+    setTicket(null);
   };
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -84,14 +91,26 @@ export function AccountSlot() {
   };
 
   return (
-    <div ref={root} className="relative">
+    <div ref={root} className="relative flex items-center gap-1">
+      {open && (
+        <button
+          type="button"
+          onClick={goPortal}
+          className="lock-pop pressable inline-flex h-11 items-center gap-1.5 rounded-control px-2.5 text-[13px] font-medium text-accent-text hover:bg-overlay lg:h-9"
+        >
+          SuperApp
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-4">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      )}
       <button
         type="button"
         onClick={onLock}
         data-open={open || undefined}
         aria-expanded={open ? undefined : panel}
-        aria-label={open ? "Özel alana gir" : "Giriş"}
-        title={open ? "Özel alana gir" : undefined}
+        aria-label={open ? "Kilitle" : "Giriş"}
+        title={open ? "Kilitle" : undefined}
         className="lock-btn pressable inline-flex size-11 items-center justify-center rounded-control text-fg-muted hover:bg-overlay hover:text-fg data-[open]:text-accent-text lg:size-9"
       >
         <svg
@@ -109,7 +128,26 @@ export function AccountSlot() {
         </svg>
       </button>
 
-      {panel && (
+      {pop === "relock" && (
+        <div
+          role="dialog"
+          aria-label="Kilitle"
+          className="lock-pop absolute right-0 top-full z-50 mt-2 flex w-64 flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-pop"
+        >
+          <p className="text-[13px] font-medium text-fg">Kilitlemek ister misin?</p>
+          <p className="text-[12px] text-fg-muted">Düzenleme araçları gizlenir; tekrar açmak için şifre gerekir.</p>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => setPop(null)} className="pressable h-9 flex-1 rounded-control border border-border-strong text-[13px] font-medium text-fg hover:bg-overlay">
+              Vazgeç
+            </button>
+            <button type="button" onClick={relock} autoFocus className="pressable h-9 flex-1 rounded-control bg-accent text-[13px] font-medium text-accent-fg">
+              Kilitle
+            </button>
+          </div>
+        </div>
+      )}
+
+      {pop === "login" && (
         <form
           onSubmit={onSubmit}
           className="lock-pop absolute right-0 top-full z-50 mt-2 flex w-72 flex-col gap-2 rounded-card border border-border bg-surface p-4 shadow-pop"

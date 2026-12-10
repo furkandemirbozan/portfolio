@@ -61,3 +61,4 @@
 - Yan menüdeki kalemler, "Yeni ürün" ve ürün sayfasındaki Düzenle/Kaldır yalnız başlıktaki kilit açıldığında (portal girişi başarılı, bilet geçerli) görünür. Ziyaretçinin HTML'inde bu butonlar hiç yoktur.
 - Durum `components/admin/unlock.ts` içinde, sessionStorage'da (bilet süresiyle, ~10 dk) tutulur; kayıt sonrası tam yenilemelerde kaybolmaz.
 - Bu yalnız görünürlüktür; yazma API'leri yine sunucuda ADMIN_PASSWORD ile korunur.
+- Kilit açıkken yanında "SuperApp →" butonu çıkar; portala o götürür. Açık kilide tıklamak "Kilitlemek ister misin?" onayı açar; "Kilitle" bileti siler, düzenleme araçları gizlenir.

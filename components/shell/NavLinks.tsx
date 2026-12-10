@@ -3,6 +3,7 @@
 import { Pencil, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { openProductAdmin } from "@/components/admin/events";
+import { useUnlocked } from "@/components/admin/unlock";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn, tone } from "@/lib/utils";
 import { NavIcon } from "./NavIcon";
@@ -33,6 +34,7 @@ export function NavLinks({
   const pathname = usePathname();
   const section = useActiveSection();
   const t = useTranslations("shell");
+  const unlocked = useUnlocked();
 
   return (
     <div className="flex flex-col gap-5">
@@ -108,7 +110,7 @@ export function NavLinks({
                 </li>
               );
             })}
-            {group.id === "products" ? (
+            {group.id === "products" && unlocked ? (
               <li>
                 <button
                   type="button"
@@ -189,6 +191,8 @@ function ChildLink({
 
 /** Small edit pencil next to a product row: hover/focus on desktop, always visible in the drawer. */
 function EditPencil({ slug, label }: { slug: string; label: string }) {
+  // Owner-only: hidden until the header lock is opened.
+  if (!useUnlocked()) return null;
   return (
     <button
       type="button"

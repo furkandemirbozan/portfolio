@@ -56,3 +56,8 @@
 - Yeni ürün formu "Öne çıkanlara eklensin mi?" diye sorar (varsayılan yok: Evet/Hayır seçmeden kaydedilemez). Evet → yan menü + kaydırmalı öne çıkanlar; bu durumda görsel **zorunludur** (istemci + sunucu `image: required-for-featured`). Hazır mockup'lı eski öne çıkanlar (görselsiz) muaftır. Hayır → Projeler ızgarası.
 - Ürün listesi **önbelleğe alınmaz**: her istekte Blob'dan okunur (`getAllProducts` = React `cache` + `connection()`). `use cache` ve `use cache: remote` Vercel'de mutasyondan sonra eski listeyi sunmaya devam etti (yeni ürün 404, silinen yan menüde). Ürüne bağlı UI (yan menü, header, alt nav, öne çıkanlar, projeler) Suspense içinde akıtılır; ürün sayfası `instant = false` (istek anında, doğru 404). Blob okuması `get(products.json, { useCache: false })` ile asıl depodan yapılır: CDN, üzerine yazılan dosyanın eski kopyasını bir süre sunuyor (sorgu parametresini de yok sayıyor), bu da yeni ürünün 404 vermesine ve yan menünün gecikmesine yol açıyordu. Kayıt/silme sonrası tam sayfa yenilenir.
 - Uçtan uca test: `npm run test:e2e-admin` — yerel production build'e karşı (`next build && next start`, `LOCAL_PRODUCTS_FILE=1`, test parolası `.data/e2e.env`); canlıya asla çalıştırılmaz (betik localhost dışını reddeder).
+
+### Düzenleme kontrolleri yalnız kilit açıkken
+- Yan menüdeki kalemler, "Yeni ürün" ve ürün sayfasındaki Düzenle/Kaldır yalnız başlıktaki kilit açıldığında (portal girişi başarılı, bilet geçerli) görünür. Ziyaretçinin HTML'inde bu butonlar hiç yoktur.
+- Durum `components/admin/unlock.ts` içinde, sessionStorage'da (bilet süresiyle, ~10 dk) tutulur; kayıt sonrası tam yenilemelerde kaybolmaz.
+- Bu yalnız görünürlüktür; yazma API'leri yine sunucuda ADMIN_PASSWORD ile korunur.

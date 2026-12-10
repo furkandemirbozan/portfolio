@@ -4,10 +4,13 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useLocale } from "next-intl";
 import { buttonClasses } from "@/components/ui/Button";
 import { openProductAdmin } from "./events";
+import { useUnlocked } from "./unlock";
 
 /** Owner controls on the detail page. Both open the same password-gated dialog. */
 export function ProductAdminButtons({ slug }: { slug: string }) {
   const en = useLocale() === "en";
+  // Owner-only: hidden until the header lock is opened.
+  if (!useUnlocked()) return null;
   return (
     <div className="mt-4 flex flex-wrap gap-2">
       <button

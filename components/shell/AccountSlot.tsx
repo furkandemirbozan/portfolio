@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { setTicket, useTicket } from "@/components/admin/unlock";
 
 /**
  * Header lock → private portal (NEXT_PUBLIC_PORTAL_URL).
@@ -20,16 +21,12 @@ const messages: Record<string, string> = {
   network: "Bağlantı kurulamadı. Tekrar dene.",
 };
 
-const validTicket = (t: string | null) => {
-  const exp = Number(t?.split(".")[0]);
-  return t && exp * 1000 > Date.now() ? t : null;
-};
-
 const field =
   "h-10 w-full rounded-control border border-border-strong bg-surface px-3 text-[14px] text-fg outline-none transition-[border-color,box-shadow] duration-150 ease-hover focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30";
 
 export function AccountSlot() {
-  const [ticket, setTicket] = useState<string | null>(null);
+  // Shared unlock state (also shows the owner-only product controls, components/admin/unlock.ts).
+  const ticket = useTicket();
   const [panel, setPanel] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -54,12 +51,10 @@ export function AccountSlot() {
   const open = Boolean(ticket);
 
   const onLock = () => {
-    const t = validTicket(ticket);
-    if (t) {
-      window.location.href = `${PORTAL_URL}/api/login/ticket?t=${encodeURIComponent(t)}`;
+    if (ticket) {
+      window.location.href = `${PORTAL_URL}/api/login/ticket?t=${encodeURIComponent(ticket)}`;
       return;
     }
-    setTicket(null);
     setError(null);
     setPanel((p) => !p);
   };

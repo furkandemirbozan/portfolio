@@ -25,8 +25,9 @@ const page = async (path) => {
   const r = await fetch(`${BASE}${path}`, { headers: { "cache-control": "no-cache" } });
   return { status: r.status, html: await r.text() };
 };
-/** Sidebar (streamed shell) product rows carry an edit button labelled "Ürünü düzenle: <title>". */
-const navHas = (html, name) => html.includes(`Ürünü düzenle: ${name}"`);
+/** Sidebar product rows: <a … title="<name>" href="/projects/…"> (cards have no title attribute). */
+const navHas = (html, name) =>
+  [...html.matchAll(/<a [^>]*href="\/projects\/[^"]*"[^>]*>/g)].some((m) => m[0].includes(`title="${name}"`));
 /** With partial prerendering a missing product streams the not-found UI (status may stay 200). */
 const isNotFound = (p) => p.status === 404 || p.html.includes("NEXT_HTTP_ERROR_FALLBACK;404");
 const isFound = (p) => p.status === 200 && !isNotFound(p);
@@ -53,6 +54,14 @@ async function cleanup() {
 
 console.log(`E2E admin @ ${BASE}`);
 await cleanup();
+
+console.log("owner controls hidden from visitors");
+{
+  for (const path of ["/", "/projects/lotlist"]) {
+    const p = await page(path);
+    check(`${path}: no edit/new/remove buttons in HTML`, !/<button[^>]*aria-label="Ürünü düzenle|>Yeni ürün<|>Düzenle<|>Kaldır</.test(p.html));
+  }
+}
 
 console.log("auth");
 {
